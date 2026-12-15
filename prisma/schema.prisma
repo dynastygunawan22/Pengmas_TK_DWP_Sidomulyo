@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String       @id @default(cuid())
+  username     String       @unique
+  name         String
+  passwordHash String
+  role         String       @default("GURU") // "ADMIN" | "GURU"
+  jabatan      String?
+  rombel       String?      // "Kelompok A-1" | "Kelompok A-2" | "Kelompok B" | null
+  isActive     Boolean      @default(true)
+  assessments  Assessment[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model PmbRegistration {
+  id             String   @id @default(cuid())
+  registrationNo String   @unique
+  academicYear   String   @default("2026/2027")
+
+  // Data Calon Murid
+  childFullName  String
+  childNickname  String?
+  gender         String   // "L" | "P"
+  birthPlace     String
+  birthDate      DateTime
+  targetGroup    String   // "TK A" | "TK B"
+
+  // Data Orang Tua / Wali
+  parentName     String
+  parentRelation String   @default("Orang Tua")
+  whatsapp       String
+  address        String
+
+  // Verifikasi Kelengkapan Berkas oleh Admin
+  hasAkta        Boolean  @default(false)
+  hasKk          Boolean  @default(false)
+  hasFoto        Boolean  @default(false)
+  adminNotes     String?
+  status         String   @default("MENUNGGU_VERIFIKASI")
+  // "MENUNGGU_VERIFIKASI" | "BERKAS_BELUM_LENGKAP" | "BERKAS_LENGKAP" | "DITERIMA" | "TIDAK_DITERIMA"
+
+  student        Student?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Student {
+  id                String           @id @default(cuid())
+  nis               String?          @unique
+  fullName          String
+  nickname          String?
+  gender            String           // "L" | "P"
+  birthPlace        String?
+  birthDate         DateTime
+  rombel            String           // "Kelompok A-1" | "Kelompok A-2" | "Kelompok B"
+  academicYear      String           @default("2026/2027")
+  parentName        String
+  whatsapp          String
+  address           String
+  status            String           @default("AKTIF") // "AKTIF" | "LULUS" | "PINDAH"
+
+  pmbRegistrationId String?          @unique
+  pmbRegistration   PmbRegistration? @relation(fields: [pmbRegistrationId], references: [id], onDelete: SetNull)
+  assessments       Assessment[]
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+}
+
+model Assessment {
+  id                  String   @id @default(cuid())
+  studentId           String
+  student             Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  teacherId           String
+  teacher             User     @relation(fields: [teacherId], references: [id])
+
+  academicYear        String   @default("2026/2027")
+  semester            String   // "Semester 1" | "Semester 2"
+
+  // Penilaian Naratif PAUD Kurikulum Merdeka (tanpa konversi otomatis ke angka)
+  agamaBudiPekerti    String
+  jatiDiri            String
+  literasiSteams      String
+  kokurikulerEkstra   String?
+  catatanGuru         String?
+
+  // Pertumbuhan & Kehadiran (opsional)
+  tinggiBadanCm       Int?
+  beratBadanKg        Float?
+  sakitDays           Int      @default(0)
+  izinDays            Int      @default(0)
+  tanpaKeteranganDays Int      @default(0)
+
+  reportDate          String?
+  status              String   @default("DRAFT") // "DRAFT" | "FINAL"
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@unique([studentId, academicYear, semester])
+}
