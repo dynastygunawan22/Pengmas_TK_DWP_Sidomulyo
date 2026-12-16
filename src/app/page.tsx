@@ -213,18 +213,8 @@ export default async function HomePage() {
         {/* Kontak & CTA PMB */}
         <section id="kontak" className="scroll-mt-20 py-16 lg:py-20 bg-canvas">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-6 sm:gap-8">
-            <div className="lg:col-span-6 relative overflow-hidden bg-brand text-white rounded-3xl p-8 sm:p-10 flex flex-col justify-between border-b-4 border-accent shadow-sm">
-              <svg
-                viewBox="0 0 200 200"
-                className="absolute -right-10 -top-10 w-48 h-48 text-white/10 pointer-events-none"
-                fill="none"
-                aria-hidden="true"
-              >
-                <circle cx="100" cy="100" r="78" stroke="currentColor" strokeWidth="1.5" />
-                <circle cx="100" cy="100" r="52" stroke="currentColor" strokeWidth="1.5" strokeDasharray="6 6" />
-              </svg>
-
-              <div className="space-y-3 relative z-10">
+            <div className="lg:col-span-6 bg-brand text-white rounded-3xl p-8 sm:p-10 flex flex-col justify-between border-b-4 border-accent shadow-sm">
+              <div className="space-y-3">
                 <p className="text-xs font-bold uppercase tracking-widest text-accent">
                   Penerimaan Murid Baru TA {SCHOOL_INFO.academicYear}
                 </p>
@@ -236,7 +226,7 @@ export default async function HomePage() {
                   nomor pendaftaran dan memantau status verifikasi berkas administrasi.
                 </p>
               </div>
-              <div className="flex flex-wrap gap-3 pt-8 relative z-10">
+              <div className="flex flex-wrap gap-3 pt-8">
                 <Link
                   href="/pmb"
                   className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-full transition-colors"

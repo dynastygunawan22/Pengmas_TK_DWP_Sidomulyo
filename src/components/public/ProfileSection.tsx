@@ -165,20 +165,11 @@ export function ProfileSection() {
             aria-labelledby="profile-tab-visimisi"
             className="space-y-6"
           >
-            <div className="relative overflow-hidden bg-brand text-white rounded-3xl p-6 sm:p-9 border-b-4 border-accent shadow-sm">
-              <svg
-                viewBox="0 0 180 180"
-                className="absolute -right-6 -bottom-10 w-44 h-44 text-white/10 pointer-events-none"
-                fill="none"
-                aria-hidden="true"
-              >
-                <circle cx="90" cy="90" r="70" stroke="currentColor" strokeWidth="1.5" />
-                <circle cx="90" cy="90" r="46" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 5" />
-              </svg>
+            <div className="bg-brand text-white rounded-3xl p-6 sm:p-9 border-b-4 border-accent shadow-sm">
               <p className="text-xs font-bold uppercase tracking-widest text-accent mb-2.5">
                 Visi Sekolah
               </p>
-              <p className="font-serif italic text-xl sm:text-2xl font-semibold leading-snug max-w-4xl relative z-10">
+              <p className="font-serif italic text-xl sm:text-2xl font-semibold leading-snug max-w-4xl">
                 “{SCHOOL_INFO.vision}”
               </p>
             </div>

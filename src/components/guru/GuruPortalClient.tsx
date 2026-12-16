@@ -7,7 +7,7 @@ import {
   CheckCircle2,
   AlertCircle,
   FileText,
-  Sparkles,
+  PenLine,
 } from "lucide-react";
 import {
   CURRENT_ACADEMIC_YEAR,
@@ -390,7 +390,7 @@ export function GuruPortalClient({
                     onClick={applyNarrativeStarter}
                     className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand bg-canvas border border-line hover:border-brand px-3 py-1.5 rounded-full transition-colors"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-accent-text" />
+                    <PenLine className="w-3.5 h-3.5 text-accent-text" />
                     Isi Kerangka Contoh
                   </button>
                 )}

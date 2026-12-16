@@ -11,7 +11,7 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  Sparkles,
+  Award,
 } from "lucide-react";
 import { HERO_SLIDES, SCHOOL_INFO } from "@/data/schoolData";
 import { SchoolEmblem } from "@/components/SchoolEmblem";
@@ -136,16 +136,13 @@ export function HeroCarousel({ portalHref }: HeroCarouselProps) {
                   href={`#${item.id}`}
                   onClick={() => setActiveSection(item.id)}
                   aria-current={isActive ? "location" : undefined}
-                  className={`inline-flex items-center gap-1.5 px-3 xl:px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap ${
+                  className={`inline-flex items-center px-3.5 xl:px-4 py-1.5 rounded-full transition-all whitespace-nowrap ${
                     isActive
-                      ? "bg-white text-brand font-bold shadow-sm ring-1 ring-line/80"
-                      : "text-ink-muted hover:text-brand hover:bg-white/60"
+                      ? "bg-brand text-white font-semibold shadow-sm"
+                      : "text-ink-muted hover:text-brand hover:bg-white/70"
                   }`}
                 >
-                  {isActive && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
-                  )}
-                  <span>{item.label}</span>
+                  {item.label}
                 </a>
               );
             })}
@@ -195,14 +192,13 @@ export function HeroCarousel({ portalHref }: HeroCarouselProps) {
                       setActiveSection(item.id);
                       setMobileMenuOpen(false);
                     }}
-                    className={`flex items-center justify-between px-4 py-2.5 rounded-2xl transition-colors ${
+                    className={`block px-4 py-2.5 rounded-2xl transition-colors ${
                       isActive
-                        ? "bg-brand-tint text-brand font-bold"
+                        ? "bg-brand text-white font-semibold"
                         : "text-ink-muted hover:bg-canvas hover:text-brand"
                     }`}
                   >
-                    <span>{item.label === "Profil" ? "Profil Sekolah" : item.label}</span>
-                    {isActive && <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />}
+                    {item.label === "Profil" ? "Profil Sekolah" : item.label}
                   </a>
                 );
               })}
@@ -235,31 +231,16 @@ export function HeroCarousel({ portalHref }: HeroCarouselProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Editorial Column */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full bg-brand-tint border border-brand/15 px-3.5 py-1.5 text-xs font-semibold text-brand">
-              <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
-              <span>
-                {activeSlide.kicker} • TA {SCHOOL_INFO.academicYear}
-              </span>
+            <div className="inline-flex items-center rounded-full bg-brand-tint border border-brand/15 px-3.5 py-1.5 text-xs font-semibold text-brand">
+              {activeSlide.kicker} • TA {SCHOOL_INFO.academicYear}
             </div>
 
             <div className="space-y-3">
               <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-tight text-ink leading-[1.12]">
                 {activeSlide.title}
               </h1>
-              <svg
-                viewBox="0 0 220 12"
-                className="w-40 sm:w-48 h-3 text-accent"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M2 8.5C58 2.5 142 1.5 218 7.5"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <p className="text-sm sm:text-base text-ink-muted leading-relaxed max-w-xl">
+              <div className="w-14 h-1 rounded-full bg-accent" />
+              <p className="text-sm sm:text-base text-ink-muted leading-relaxed max-w-xl pt-0.5">
                 {activeSlide.subtitle}
               </p>
             </div>
@@ -323,23 +304,6 @@ export function HeroCarousel({ portalHref }: HeroCarouselProps) {
           {/* Right Framed Bento Carousel Stage */}
           <div className="lg:col-span-6">
             <div className="relative rounded-[28px] bg-brand p-3 sm:p-4 shadow-xl overflow-hidden">
-              <svg
-                viewBox="0 0 200 200"
-                className="absolute -right-8 -top-8 w-44 h-44 text-white/10 pointer-events-none"
-                fill="none"
-                aria-hidden="true"
-              >
-                <circle cx="100" cy="100" r="78" stroke="currentColor" strokeWidth="1.5" />
-                <circle
-                  cx="100"
-                  cy="100"
-                  r="54"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeDasharray="6 6"
-                />
-              </svg>
-
               {/* Main Photo Carousel Viewport */}
               <div className="relative rounded-[20px] overflow-hidden aspect-[4/3] sm:aspect-[16/11] bg-brand-deep">
                 {HERO_SLIDES.map((slide, idx) => {
@@ -414,7 +378,7 @@ export function HeroCarousel({ portalHref }: HeroCarouselProps) {
                 <div className="rounded-2xl bg-brand-soft/90 border border-white/10 px-4 py-3 text-white">
                   <p className="text-[11px] text-white/75">Rapor Pendidikan</p>
                   <p className="font-display text-sm font-bold mt-0.5 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-accent shrink-0" />
+                    <Award className="w-4 h-4 text-accent shrink-0" />
                     Predikat Baik (D2 &amp; D3)
                   </p>
                 </div>
