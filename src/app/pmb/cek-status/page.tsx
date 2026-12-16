@@ -22,31 +22,33 @@ export default async function CekStatusPage() {
     : "Portal Guru & Admin";
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface">
+    <div className="min-h-screen flex flex-col bg-canvas">
       <TopUtilityBar active="pmb" portalHref={portalHref} portalLabel={portalLabel} />
 
-      <header className="bg-navy text-white py-10 border-b-4 border-gold">
+      <header className="bg-brand text-white py-10 border-b-4 border-accent">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-gold">
+            <p className="text-xs font-bold uppercase tracking-widest text-accent">
               Pelacakan Administrasi • PMB Online
             </p>
-            <h1 className="text-2xl sm:text-3xl font-bold mt-1">Cek Status Pendaftaran</h1>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold mt-1">
+              Cek Status Pendaftaran
+            </h1>
+            <p className="text-xs sm:text-sm text-white/80 mt-1">
               {SCHOOL_INFO.fullName} • Tahun Ajaran {SCHOOL_INFO.academicYear}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 self-start">
             <Link
               href="/pmb"
-              className="inline-flex items-center gap-1.5 bg-gold hover:bg-gold-hover text-white text-xs font-bold px-4 py-2 rounded transition-colors"
+              className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-bold px-4 py-2 rounded-full transition-colors"
             >
               <FilePlus2 className="w-3.5 h-3.5" />
               Daftar Baru
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold border border-white/30 hover:bg-white/10 text-white px-4 py-2 rounded transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold border border-white/30 hover:bg-white/10 text-white px-4 py-2 rounded-full transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Beranda
@@ -59,7 +61,7 @@ export default async function CekStatusPage() {
         <Suspense
           fallback={
             <div className="max-w-3xl mx-auto px-4 mt-8">
-              <div className="bg-white rounded-xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+              <div className="bg-white rounded-3xl border border-line p-8 text-center text-sm text-ink-muted">
                 Memuat pelacak status pendaftaran...
               </div>
             </div>

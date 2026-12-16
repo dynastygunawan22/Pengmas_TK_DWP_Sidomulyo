@@ -33,13 +33,13 @@ export function LightboxModal({
       aria-modal="true"
       aria-label={item.title}
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-slate-950/85 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-brand-deep/85 backdrop-blur-sm flex items-center justify-center p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-xl max-w-2xl w-full overflow-hidden border border-slate-200 shadow-2xl"
+        className="bg-white rounded-3xl max-w-2xl w-full overflow-hidden border border-line shadow-2xl"
       >
-        <div className="relative bg-slate-950">
+        <div className="relative bg-brand-deep">
           <img
             src={item.image}
             alt={item.title}
@@ -49,14 +49,14 @@ export function LightboxModal({
             type="button"
             onClick={onClose}
             aria-label="Tutup pratinjau foto"
-            className="absolute top-3 right-3 w-8 h-8 rounded bg-white/95 hover:bg-white text-slate-900 flex items-center justify-center shadow"
+            className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-ink flex items-center justify-center shadow-md transition-transform hover:scale-105"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
-        <div className="p-5">
-          <h3 className="text-base font-bold text-navy">{item.title}</h3>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+        <div className="p-5 sm:p-6">
+          <h3 className="font-display text-base sm:text-lg font-bold text-brand">{item.title}</h3>
+          <p className="text-xs sm:text-sm text-ink-muted mt-1.5 leading-relaxed">
             {item.description}
           </p>
         </div>

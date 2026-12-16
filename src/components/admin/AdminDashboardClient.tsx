@@ -23,6 +23,7 @@ import {
   formatTanggalIndonesia,
   formatDateInputValue,
 } from "@/lib/constants";
+import { SelectDropdown } from "@/components/ui/SelectDropdown";
 
 export interface AdminPmbItem {
   id: string;
@@ -512,33 +513,35 @@ export function AdminDashboardClient({
 
       {/* Summary Stat Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-xl border border-slate-200 p-5 border-l-4 border-l-navy">
-          <p className="text-xs text-slate-500">Total Pendaftar PMB</p>
-          <p className="text-2xl font-bold text-navy mt-1">{totalPmb}</p>
+        <div className="bg-white rounded-2xl border border-line p-5 border-l-4 border-l-brand">
+          <p className="text-xs text-ink-subtle">Total Pendaftar PMB</p>
+          <p className="font-display text-2xl font-bold text-brand mt-1">{totalPmb}</p>
         </div>
-        <div className="bg-white rounded-xl border border-slate-200 p-5 border-l-4 border-l-gold">
-          <p className="text-xs text-slate-500">Menunggu Verifikasi</p>
-          <p className="text-2xl font-bold text-gold-text mt-1">{pendingPmb}</p>
+        <div className="bg-white rounded-2xl border border-line p-5 border-l-4 border-l-accent">
+          <p className="text-xs text-ink-subtle">Menunggu Verifikasi</p>
+          <p className="font-display text-2xl font-bold text-accent-text mt-1">{pendingPmb}</p>
         </div>
-        <div className="bg-white rounded-xl border border-slate-200 p-5 border-l-4 border-l-emerald-700">
-          <p className="text-xs text-slate-500">Murid Aktif (2026/2027)</p>
-          <p className="text-2xl font-bold text-emerald-800 mt-1">{activeStudentsCount}</p>
+        <div className="bg-white rounded-2xl border border-line p-5 border-l-4 border-l-emerald-700">
+          <p className="text-xs text-ink-subtle">Murid Aktif (2026/2027)</p>
+          <p className="font-display text-2xl font-bold text-emerald-800 mt-1">
+            {activeStudentsCount}
+          </p>
         </div>
-        <div className="bg-white rounded-xl border border-slate-200 p-5 border-l-4 border-l-slate-500">
-          <p className="text-xs text-slate-500">Akun Guru Aktif</p>
-          <p className="text-2xl font-bold text-slate-800 mt-1">{activeTeachersCount}</p>
+        <div className="bg-white rounded-2xl border border-line p-5 border-l-4 border-l-brand-soft">
+          <p className="text-xs text-ink-subtle">Akun Guru Aktif</p>
+          <p className="font-display text-2xl font-bold text-ink mt-1">{activeTeachersCount}</p>
         </div>
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-slate-300">
+      <div className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-surface border border-line">
         <button
           type="button"
           onClick={() => setActiveTab("pmb")}
-          className={`inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm transition-colors ${
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm transition-all ${
             activeTab === "pmb"
-              ? "text-navy border-b-2 border-gold font-semibold"
-              : "text-slate-600 hover:text-navy"
+              ? "bg-brand text-white font-semibold shadow-sm"
+              : "text-ink-muted hover:text-ink hover:bg-white/70 font-medium"
           }`}
         >
           <ClipboardCheck className="w-4 h-4" />
@@ -547,10 +550,10 @@ export function AdminDashboardClient({
         <button
           type="button"
           onClick={() => setActiveTab("students")}
-          className={`inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm transition-colors ${
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm transition-all ${
             activeTab === "students"
-              ? "text-navy border-b-2 border-gold font-semibold"
-              : "text-slate-600 hover:text-navy"
+              ? "bg-brand text-white font-semibold shadow-sm"
+              : "text-ink-muted hover:text-ink hover:bg-white/70 font-medium"
           }`}
         >
           <Users className="w-4 h-4" />
@@ -559,10 +562,10 @@ export function AdminDashboardClient({
         <button
           type="button"
           onClick={() => setActiveTab("teachers")}
-          className={`inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm transition-colors ${
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm transition-all ${
             activeTab === "teachers"
-              ? "text-navy border-b-2 border-gold font-semibold"
-              : "text-slate-600 hover:text-navy"
+              ? "bg-brand text-white font-semibold shadow-sm"
+              : "text-ink-muted hover:text-ink hover:bg-white/70 font-medium"
           }`}
         >
           <UserCog className="w-4 h-4" />
@@ -572,44 +575,48 @@ export function AdminDashboardClient({
 
       {/* ================= TAB 1: PENDAFTAR PMB ================= */}
       {activeTab === "pmb" && (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-          <div className="p-5 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="bg-white rounded-3xl border border-line shadow-sm">
+          <div className="p-5 sm:p-6 border-b border-line flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-bold text-navy">Daftar Pendaftar PMB Online</h2>
-              <p className="text-xs text-slate-500">
+              <h2 className="font-display text-base font-bold text-ink">
+                Daftar Pendaftar PMB Online
+              </h2>
+              <p className="text-xs text-ink-muted">
                 Periksa kelengkapan berkas, ubah status verifikasi, dan daftarkan calon murid
                 diterima ke rombongan belajar.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-ink-subtle absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={pmbSearch}
                   onChange={(e) => setPmbSearch(e.target.value)}
                   placeholder="Cari nomor / nama / WA..."
-                  className="rounded border border-slate-300 pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:border-navy"
+                  className="rounded-xl border border-line pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:border-brand"
                 />
               </div>
-              <select
+              <SelectDropdown
+                variant="filter"
+                align="right"
+                ariaLabel="Filter Status Pendaftar PMB"
                 value={pmbStatusFilter}
-                onChange={(e) => setPmbStatusFilter(e.target.value)}
-                className="rounded border border-slate-300 px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-navy"
-              >
-                <option value="ALL">Semua Status</option>
-                {PMB_STATUS_LIST.map((key) => (
-                  <option key={key} value={key}>
-                    {PMB_STATUS_META[key].label}
-                  </option>
-                ))}
-              </select>
+                onChange={(val) => setPmbStatusFilter(val)}
+                options={[
+                  { value: "ALL", label: "Semua Status" },
+                  ...PMB_STATUS_LIST.map((key) => ({
+                    value: key,
+                    label: PMB_STATUS_META[key].label,
+                  })),
+                ]}
+              />
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto rounded-b-3xl">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-surface text-slate-600 border-b border-slate-200">
+              <thead className="bg-canvas text-ink-muted border-b border-line">
                 <tr>
                   <th className="py-3 px-4 font-semibold">No. Pendaftaran</th>
                   <th className="py-3 px-4 font-semibold">Calon Murid</th>
@@ -620,10 +627,10 @@ export function AdminDashboardClient({
                   <th className="py-3 px-4 font-semibold text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-line">
                 {filteredPmb.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-10 text-center text-xs text-slate-500">
+                    <td colSpan={7} className="py-10 text-center text-xs text-ink-muted">
                       Tidak ada data pendaftar yang cocok dengan filter pencarian.
                     </td>
                   </tr>
@@ -632,31 +639,31 @@ export function AdminDashboardClient({
                     const meta = getPmbStatusMeta(item.status);
                     const docsDone = [item.hasAkta, item.hasKk, item.hasFoto].filter(Boolean).length;
                     return (
-                      <tr key={item.id} className="hover:bg-slate-50/70">
-                        <td className="py-3.5 px-4 font-semibold text-navy whitespace-nowrap">
+                      <tr key={item.id} className="hover:bg-canvas/60">
+                        <td className="py-3.5 px-4 font-semibold text-brand whitespace-nowrap">
                           {item.registrationNo}
-                          <p className="text-[11px] font-normal text-slate-500">
+                          <p className="text-[11px] font-normal text-ink-subtle">
                             {formatTanggalIndonesia(item.createdAt)}
                           </p>
                         </td>
                         <td className="py-3.5 px-4">
-                          <p className="font-medium text-slate-800">{item.childFullName}</p>
-                          <p className="text-[11px] text-slate-500">
+                          <p className="font-medium text-ink">{item.childFullName}</p>
+                          <p className="text-[11px] text-ink-subtle">
                             {item.gender === "L" ? "Laki-laki" : "Perempuan"} • {item.birthPlace},{" "}
                             {formatTanggalIndonesia(item.birthDate)}
                           </p>
                         </td>
                         <td className="py-3.5 px-4 whitespace-nowrap">{item.targetGroup}</td>
-                        <td className="py-3.5 px-4 text-slate-600">
+                        <td className="py-3.5 px-4 text-ink-muted">
                           <p>{item.parentName}</p>
-                          <p className="text-[11px] text-slate-500">{item.whatsapp}</p>
+                          <p className="text-[11px] text-ink-subtle">{item.whatsapp}</p>
                         </td>
                         <td className="py-3.5 px-4 whitespace-nowrap">
                           <span
-                            className={`text-xs font-medium px-2 py-0.5 rounded ${
+                            className={`text-xs font-medium px-2.5 py-0.5 rounded-full ${
                               docsDone === 3
                                 ? "bg-emerald-50 text-emerald-800"
-                                : "bg-slate-100 text-slate-700"
+                                : "bg-surface text-ink-muted"
                             }`}
                           >
                             {docsDone}/3 Berkas
@@ -679,7 +686,7 @@ export function AdminDashboardClient({
                             <button
                               type="button"
                               onClick={() => openVerifyModal(item)}
-                              className="bg-navy hover:bg-navy-dark text-white text-xs font-semibold px-3 py-1.5 rounded transition-colors"
+                              className="bg-brand hover:bg-brand-dark text-white text-xs font-semibold px-3.5 py-1.5 rounded-full transition-colors"
                             >
                               Verifikasi
                             </button>
@@ -687,7 +694,7 @@ export function AdminDashboardClient({
                               type="button"
                               onClick={() => handleDeletePmb(item)}
                               title="Hapus Pendaftar"
-                              className="p-1.5 rounded border border-slate-200 text-slate-500 hover:text-rose-600 hover:border-rose-200 transition-colors"
+                              className="p-1.5 rounded-full border border-line text-ink-subtle hover:text-rose-600 hover:border-rose-200 transition-colors"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -705,41 +712,40 @@ export function AdminDashboardClient({
 
       {/* ================= TAB 2: DATA MURID ================= */}
       {activeTab === "students" && (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-          <div className="p-5 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="bg-white rounded-3xl border border-line shadow-sm">
+          <div className="p-5 sm:p-6 border-b border-line flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-bold text-navy">Pengelolaan Data Murid</h2>
-              <p className="text-xs text-slate-500">
+              <h2 className="font-display text-base font-bold text-ink">Pengelolaan Data Murid</h2>
+              <p className="text-xs text-ink-muted">
                 Kelola rombongan belajar Kelompok A-1, A-2, dan B untuk penilaian rapor guru.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-ink-subtle absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={studentSearch}
                   onChange={(e) => setStudentSearch(e.target.value)}
                   placeholder="Cari nama / NIS / ortu..."
-                  className="rounded border border-slate-300 pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:border-navy"
+                  className="rounded-xl border border-line pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:border-brand"
                 />
               </div>
-              <select
+              <SelectDropdown
+                variant="filter"
+                align="right"
+                ariaLabel="Filter Rombel Murid"
                 value={studentRombelFilter}
-                onChange={(e) => setStudentRombelFilter(e.target.value)}
-                className="rounded border border-slate-300 px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-navy"
-              >
-                <option value="ALL">Semua Rombel</option>
-                {ROMBEL_OPTIONS.map((r) => (
-                  <option key={r} value={r}>
-                    {r}
-                  </option>
-                ))}
-              </select>
+                onChange={(val) => setStudentRombelFilter(val)}
+                options={[
+                  { value: "ALL", label: "Semua Rombel" },
+                  ...ROMBEL_OPTIONS.map((r) => ({ value: r, label: r })),
+                ]}
+              />
               <button
                 type="button"
                 onClick={openCreateStudentModal}
-                className="inline-flex items-center gap-1.5 bg-gold hover:bg-gold-hover text-white text-xs font-bold px-3.5 py-1.5 rounded transition-colors"
+                className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-bold px-4 py-1.5 rounded-full transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Tambah Murid
@@ -747,9 +753,9 @@ export function AdminDashboardClient({
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto rounded-b-3xl">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-surface text-slate-600 border-b border-slate-200">
+              <thead className="bg-canvas text-ink-muted border-b border-line">
                 <tr>
                   <th className="py-3 px-4 font-semibold">NIS</th>
                   <th className="py-3 px-4 font-semibold">Nama Murid</th>
@@ -760,45 +766,45 @@ export function AdminDashboardClient({
                   <th className="py-3 px-4 font-semibold text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-line">
                 {filteredStudents.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-10 text-center text-xs text-slate-500">
+                    <td colSpan={7} className="py-10 text-center text-xs text-ink-muted">
                       Belum ada data murid untuk filter ini.
                     </td>
                   </tr>
                 ) : (
                   filteredStudents.map((s) => (
-                    <tr key={s.id} className="hover:bg-slate-50/70">
-                      <td className="py-3.5 px-4 font-mono text-xs text-navy font-semibold whitespace-nowrap">
+                    <tr key={s.id} className="hover:bg-canvas/60">
+                      <td className="py-3.5 px-4 font-mono text-xs text-brand font-semibold whitespace-nowrap">
                         {s.nis || "-"}
                       </td>
                       <td className="py-3.5 px-4">
-                        <p className="font-medium text-slate-800">{s.fullName}</p>
-                        <p className="text-[11px] text-slate-500">
+                        <p className="font-medium text-ink">{s.fullName}</p>
+                        <p className="text-[11px] text-ink-subtle">
                           {s.gender === "L" ? "Laki-laki" : "Perempuan"} • Lahir{" "}
                           {formatTanggalIndonesia(s.birthDate)}
                         </p>
                       </td>
-                      <td className="py-3.5 px-4 whitespace-nowrap font-medium text-navy">
+                      <td className="py-3.5 px-4 whitespace-nowrap font-medium text-brand">
                         {s.rombel}
                       </td>
-                      <td className="py-3.5 px-4 text-slate-600">
+                      <td className="py-3.5 px-4 text-ink-muted">
                         <p>{s.parentName}</p>
-                        <p className="text-[11px] text-slate-500">{s.whatsapp}</p>
+                        <p className="text-[11px] text-ink-subtle">{s.whatsapp}</p>
                       </td>
                       <td className="py-3.5 px-4">
                         <span
-                          className={`inline-block text-[11px] font-semibold px-2 py-0.5 rounded border ${
+                          className={`inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
                             s.status === "AKTIF"
                               ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-                              : "bg-slate-100 text-slate-700 border-slate-200"
+                              : "bg-surface text-ink-muted border-line"
                           }`}
                         >
                           {s.status}
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 text-xs text-slate-600">
+                      <td className="py-3.5 px-4 text-xs text-ink-muted">
                         {s._count.assessments} catatan
                       </td>
                       <td className="py-3.5 px-4 text-right whitespace-nowrap">
@@ -806,7 +812,7 @@ export function AdminDashboardClient({
                           <button
                             type="button"
                             onClick={() => openEditStudentModal(s)}
-                            className="inline-flex items-center gap-1 border border-slate-300 hover:border-navy text-navy text-xs font-medium px-2.5 py-1 rounded transition-colors"
+                            className="inline-flex items-center gap-1 border border-line hover:border-brand text-brand text-xs font-medium px-3 py-1 rounded-full transition-colors"
                           >
                             <Pencil className="w-3 h-3" />
                             Edit
@@ -814,7 +820,7 @@ export function AdminDashboardClient({
                           <button
                             type="button"
                             onClick={() => handleDeleteStudent(s)}
-                            className="p-1.5 rounded border border-slate-200 text-slate-500 hover:text-rose-600 hover:border-rose-200 transition-colors"
+                            className="p-1.5 rounded-full border border-line text-ink-subtle hover:text-rose-600 hover:border-rose-200 transition-colors"
                             title="Hapus Murid"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -832,11 +838,13 @@ export function AdminDashboardClient({
 
       {/* ================= TAB 3: MANAJEMEN AKUN GURU ================= */}
       {activeTab === "teachers" && (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-          <div className="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-white rounded-3xl border border-line overflow-hidden shadow-sm">
+          <div className="p-5 sm:p-6 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-bold text-navy">Manajemen Akun Guru &amp; Admin</h2>
-              <p className="text-xs text-slate-500">
+              <h2 className="font-display text-base font-bold text-ink">
+                Manajemen Akun Guru &amp; Admin
+              </h2>
+              <p className="text-xs text-ink-muted">
                 Kelola akses masuk guru wali kelas untuk pengisian penilaian naratif dan cetak rapor
                 PAUD.
               </p>
@@ -844,7 +852,7 @@ export function AdminDashboardClient({
             <button
               type="button"
               onClick={openCreateTeacherModal}
-              className="inline-flex items-center gap-1.5 bg-gold hover:bg-gold-hover text-white text-xs font-bold px-3.5 py-2 rounded self-start transition-colors"
+              className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-bold px-4 py-2 rounded-full self-start transition-colors"
             >
               <UserPlus className="w-3.5 h-3.5" />
               Tambah Akun Guru
@@ -853,7 +861,7 @@ export function AdminDashboardClient({
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-surface text-slate-600 border-b border-slate-200">
+              <thead className="bg-canvas text-ink-muted border-b border-line">
                 <tr>
                   <th className="py-3 px-4 font-semibold">Nama &amp; Jabatan</th>
                   <th className="py-3 px-4 font-semibold">Username</th>
@@ -863,26 +871,26 @@ export function AdminDashboardClient({
                   <th className="py-3 px-4 font-semibold text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-line">
                 {users.map((u) => (
-                  <tr key={u.id} className="hover:bg-slate-50/70">
+                  <tr key={u.id} className="hover:bg-canvas/60">
                     <td className="py-3.5 px-4">
-                      <p className="font-semibold text-navy">{u.name}</p>
-                      <p className="text-[11px] text-slate-500">{u.jabatan || "-"}</p>
+                      <p className="font-semibold text-ink">{u.name}</p>
+                      <p className="text-[11px] text-ink-subtle">{u.jabatan || "-"}</p>
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-xs text-slate-700">{u.username}</td>
+                    <td className="py-3.5 px-4 font-mono text-xs text-ink-muted">{u.username}</td>
                     <td className="py-3.5 px-4">
                       <span
-                        className={`inline-block text-[11px] font-semibold px-2 py-0.5 rounded ${
+                        className={`inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
                           u.role === "ADMIN"
-                            ? "bg-navy text-white"
-                            : "bg-slate-100 text-slate-700"
+                            ? "bg-brand text-white"
+                            : "bg-surface text-ink-muted"
                         }`}
                       >
                         {u.role}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 text-slate-700">{u.rombel || "Semua / Umum"}</td>
+                    <td className="py-3.5 px-4 text-ink-muted">{u.rombel || "Semua / Umum"}</td>
                     <td className="py-3.5 px-4">
                       {u.isActive ? (
                         <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
@@ -899,7 +907,7 @@ export function AdminDashboardClient({
                         <button
                           type="button"
                           onClick={() => openEditTeacherModal(u)}
-                          className="inline-flex items-center gap-1 border border-slate-300 hover:border-navy text-navy text-xs font-medium px-2.5 py-1 rounded transition-colors"
+                          className="inline-flex items-center gap-1 border border-line hover:border-brand text-brand text-xs font-medium px-3 py-1 rounded-full transition-colors"
                         >
                           <Pencil className="w-3 h-3" />
                           Kelola
@@ -908,7 +916,7 @@ export function AdminDashboardClient({
                           <button
                             type="button"
                             onClick={() => handleDeleteTeacher(u)}
-                            className="p-1.5 rounded border border-slate-200 text-slate-500 hover:text-rose-600 hover:border-rose-200 transition-colors"
+                            className="p-1.5 rounded-full border border-line text-ink-subtle hover:text-rose-600 hover:border-rose-200 transition-colors"
                             title="Hapus Akun"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -929,17 +937,17 @@ export function AdminDashboardClient({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-brand-deep/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
           onClick={() => setSelectedPmb(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-xl max-w-2xl w-full border border-slate-200 shadow-2xl overflow-hidden my-8"
+            className="bg-white rounded-3xl max-w-2xl w-full border border-line shadow-2xl my-8"
           >
-            <div className="bg-navy text-white px-6 py-4 flex items-center justify-between">
+            <div className="bg-brand text-white px-6 py-4 rounded-t-3xl flex items-center justify-between">
               <div>
-                <p className="text-xs text-gold font-semibold uppercase">Verifikasi Berkas PMB</p>
-                <h3 className="text-base font-bold">
+                <p className="text-xs text-accent font-semibold uppercase">Verifikasi Berkas PMB</p>
+                <h3 className="font-display text-base font-bold">
                   {selectedPmb.registrationNo} — {selectedPmb.childFullName}
                 </h3>
               </div>
@@ -954,67 +962,67 @@ export function AdminDashboardClient({
 
             <form onSubmit={handleSavePmbVerification} className="p-6 space-y-5 text-xs sm:text-sm">
               {/* Applicant Info */}
-              <div className="grid sm:grid-cols-2 gap-3 bg-surface rounded-lg border border-slate-200 p-4 text-xs">
+              <div className="grid sm:grid-cols-2 gap-3 bg-canvas rounded-2xl border border-line p-4 text-xs">
                 <div>
-                  <p className="text-slate-500">Nama Lengkap / Panggilan</p>
-                  <p className="font-semibold text-navy">
+                  <p className="text-ink-subtle">Nama Lengkap / Panggilan</p>
+                  <p className="font-semibold text-ink">
                     {selectedPmb.childFullName}
                     {selectedPmb.childNickname ? ` (${selectedPmb.childNickname})` : ""}
                   </p>
                 </div>
                 <div>
-                  <p className="text-slate-500">Tempat, Tanggal Lahir</p>
-                  <p className="font-medium text-slate-800">
+                  <p className="text-ink-subtle">Tempat, Tanggal Lahir</p>
+                  <p className="font-medium text-ink">
                     {selectedPmb.birthPlace}, {formatTanggalIndonesia(selectedPmb.birthDate)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-slate-500">Orang Tua / Wali</p>
-                  <p className="font-medium text-slate-800">
+                  <p className="text-ink-subtle">Orang Tua / Wali</p>
+                  <p className="font-medium text-ink">
                     {selectedPmb.parentName} ({selectedPmb.parentRelation}) •{" "}
                     {selectedPmb.whatsapp}
                   </p>
                 </div>
                 <div>
-                  <p className="text-slate-500">Alamat Domisili</p>
-                  <p className="text-slate-800">{selectedPmb.address}</p>
+                  <p className="text-ink-subtle">Alamat Domisili</p>
+                  <p className="text-ink">{selectedPmb.address}</p>
                 </div>
               </div>
 
               {/* Checklist Berkas */}
               <div>
-                <p className="text-xs font-semibold text-slate-700 mb-2">
+                <p className="text-xs font-semibold text-ink mb-2">
                   Pemeriksaan Kelengkapan Berkas Fisik
                 </p>
                 <div className="grid sm:grid-cols-3 gap-2.5 text-xs">
-                  <label className="flex items-center gap-2 rounded border border-slate-200 px-3 py-2.5 cursor-pointer hover:bg-surface">
+                  <label className="flex items-center gap-2 rounded-xl border border-line px-3 py-2.5 cursor-pointer hover:bg-canvas">
                     <input
                       type="checkbox"
                       checked={selectedPmb.hasAkta}
                       onChange={(e) =>
                         setSelectedPmb({ ...selectedPmb, hasAkta: e.target.checked })
                       }
-                      className="rounded border-slate-300 text-navy"
+                      className="rounded border-line text-brand"
                     />
                     <span>Akta Kelahiran</span>
                   </label>
-                  <label className="flex items-center gap-2 rounded border border-slate-200 px-3 py-2.5 cursor-pointer hover:bg-surface">
+                  <label className="flex items-center gap-2 rounded-xl border border-line px-3 py-2.5 cursor-pointer hover:bg-canvas">
                     <input
                       type="checkbox"
                       checked={selectedPmb.hasKk}
                       onChange={(e) => setSelectedPmb({ ...selectedPmb, hasKk: e.target.checked })}
-                      className="rounded border-slate-300 text-navy"
+                      className="rounded border-line text-brand"
                     />
                     <span>Kartu Keluarga (KK)</span>
                   </label>
-                  <label className="flex items-center gap-2 rounded border border-slate-200 px-3 py-2.5 cursor-pointer hover:bg-surface">
+                  <label className="flex items-center gap-2 rounded-xl border border-line px-3 py-2.5 cursor-pointer hover:bg-canvas">
                     <input
                       type="checkbox"
                       checked={selectedPmb.hasFoto}
                       onChange={(e) =>
                         setSelectedPmb({ ...selectedPmb, hasFoto: e.target.checked })
                       }
-                      className="rounded border-slate-300 text-navy"
+                      className="rounded border-line text-brand"
                     />
                     <span>Pas Foto Anak</span>
                   </label>
@@ -1023,40 +1031,37 @@ export function AdminDashboardClient({
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-ink mb-1">
                     Status Verifikasi
                   </label>
-                  <select
+                  <SelectDropdown
+                    ariaLabel="Status Verifikasi"
                     value={selectedPmb.status}
-                    onChange={(e) => setSelectedPmb({ ...selectedPmb, status: e.target.value })}
-                    className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:border-navy"
-                  >
-                    {PMB_STATUS_LIST.map((key) => (
-                      <option key={key} value={key}>
-                        {PMB_STATUS_META[key].label}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(val) => setSelectedPmb({ ...selectedPmb, status: val })}
+                    options={PMB_STATUS_LIST.map((key) => ({
+                      value: key,
+                      label: PMB_STATUS_META[key].label,
+                    }))}
+                  />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-ink mb-1">
                     Kelompok Tujuan
                   </label>
-                  <select
+                  <SelectDropdown
+                    ariaLabel="Kelompok Tujuan"
                     value={selectedPmb.targetGroup}
-                    onChange={(e) =>
-                      setSelectedPmb({ ...selectedPmb, targetGroup: e.target.value })
-                    }
-                    className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:border-navy"
-                  >
-                    <option value="TK A">TK A</option>
-                    <option value="TK B">TK B</option>
-                  </select>
+                    onChange={(val) => setSelectedPmb({ ...selectedPmb, targetGroup: val })}
+                    options={[
+                      { value: "TK A", label: "TK A" },
+                      { value: "TK B", label: "TK B" },
+                    ]}
+                  />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-ink mb-1">
                   Catatan Admin (ditampilkan di halaman Cek Status)
                 </label>
                 <textarea
@@ -1064,13 +1069,13 @@ export function AdminDashboardClient({
                   value={selectedPmb.adminNotes || ""}
                   onChange={(e) => setSelectedPmb({ ...selectedPmb, adminNotes: e.target.value })}
                   placeholder="Contoh: Mohon membawa fotokopi KK saat kunjungan verifikasi."
-                  className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-navy"
+                  className="w-full rounded-xl border border-line px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand"
                 />
               </div>
 
               {/* Promote to Active Student */}
-              <div className="rounded-lg border border-slate-200 bg-surface p-4 space-y-2.5">
-                <p className="text-xs font-bold text-navy">Penetapan ke Data Murid Aktif</p>
+              <div className="rounded-2xl border border-line bg-canvas p-4 space-y-2.5">
+                <p className="text-xs font-bold text-ink">Penetapan ke Data Murid Aktif</p>
                 {selectedPmb.student ? (
                   <p className="text-xs text-emerald-800">
                     Calon murid ini sudah terdaftar sebagai murid aktif di{" "}
@@ -1079,22 +1084,18 @@ export function AdminDashboardClient({
                   </p>
                 ) : (
                   <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
-                    <select
+                    <SelectDropdown
+                      variant="filter"
+                      ariaLabel="Pilih Rombel Penetapan"
                       value={enrollRombel}
-                      onChange={(e) => setEnrollRombel(e.target.value)}
-                      className="rounded border border-slate-300 px-3 py-1.5 text-xs bg-white focus:outline-none focus:border-navy"
-                    >
-                      {ROMBEL_OPTIONS.map((r) => (
-                        <option key={r} value={r}>
-                          {r}
-                        </option>
-                      ))}
-                    </select>
+                      onChange={(val) => setEnrollRombel(val)}
+                      options={ROMBEL_OPTIONS.map((r) => ({ value: r, label: r }))}
+                    />
                     <button
                       type="button"
                       disabled={enrolling}
                       onClick={handleEnrollPmb}
-                      className="bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white text-xs font-semibold px-4 py-1.5 rounded transition-colors"
+                      className="bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white text-xs font-semibold px-4 py-1.5 rounded-full transition-colors"
                     >
                       {enrolling ? "Memproses..." : "Tetapkan Diterima & Masuk Data Murid"}
                     </button>
@@ -1102,18 +1103,18 @@ export function AdminDashboardClient({
                 )}
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-slate-200">
+              <div className="flex justify-end gap-2 pt-2 border-t border-line">
                 <button
                   type="button"
                   onClick={() => setSelectedPmb(null)}
-                  className="px-4 py-2 text-xs font-medium text-slate-600 hover:text-navy"
+                  className="px-4 py-2 text-xs font-medium text-ink-muted hover:text-brand"
                 >
                   Tutup
                 </button>
                 <button
                   type="submit"
                   disabled={pmbSaving}
-                  className="bg-navy hover:bg-navy-dark disabled:opacity-60 text-white text-xs sm:text-sm font-semibold px-5 py-2 rounded transition-colors"
+                  className="bg-brand hover:bg-brand-dark disabled:opacity-60 text-white text-xs sm:text-sm font-semibold px-5 py-2 rounded-full transition-colors"
                 >
                   {pmbSaving ? "Menyimpan..." : "Simpan Perubahan"}
                 </button>
@@ -1128,15 +1129,15 @@ export function AdminDashboardClient({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-brand-deep/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
           onClick={() => setStudentModalOpen(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-xl max-w-xl w-full border border-slate-200 shadow-2xl overflow-hidden my-8"
+            className="bg-white rounded-3xl max-w-xl w-full border border-line shadow-2xl my-8"
           >
-            <div className="bg-navy text-white px-6 py-4 flex items-center justify-between">
-              <h3 className="text-base font-bold">
+            <div className="bg-brand text-white px-6 py-4 rounded-t-3xl flex items-center justify-between">
+              <h3 className="font-display text-base font-bold">
                 {editingStudent ? "Edit Data Murid" : "Tambah Murid Aktif"}
               </h3>
               <button
@@ -1151,7 +1152,7 @@ export function AdminDashboardClient({
             <form onSubmit={handleSaveStudent} className="p-6 space-y-4 text-xs sm:text-sm">
               <div className="grid sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-ink mb-1">
                     NIS (Opsional)
                   </label>
                   <input
@@ -1159,30 +1160,25 @@ export function AdminDashboardClient({
                     value={studentForm.nis}
                     onChange={(e) => setStudentForm({ ...studentForm, nis: e.target.value })}
                     placeholder="2026-A1-003"
-                    className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-navy"
+                    className="w-full rounded-xl border border-line px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-ink mb-1">
                     Rombel <span className="text-rose-600">*</span>
                   </label>
-                  <select
+                  <SelectDropdown
+                    ariaLabel="Rombel Murid"
                     value={studentForm.rombel}
-                    onChange={(e) => setStudentForm({ ...studentForm, rombel: e.target.value })}
-                    className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:border-navy"
-                  >
-                    {ROMBEL_OPTIONS.map((r) => (
-                      <option key={r} value={r}>
-                        {r}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(val) => setStudentForm({ ...studentForm, rombel: val })}
+                    options={ROMBEL_OPTIONS.map((r) => ({ value: r, label: r }))}
+                  />
                 </div>
               </div>
 
               <div className="grid sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-ink mb-1">
                     Nama Lengkap <span className="text-rose-600">*</span>
                   </label>
                   <input
@@ -1190,38 +1186,39 @@ export function AdminDashboardClient({
                     required
                     value={studentForm.fullName}
                     onChange={(e) => setStudentForm({ ...studentForm, fullName: e.target.value })}
-                    className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-navy"
+                    className="w-full rounded-xl border border-line px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-ink mb-1">
                     Panggilan
                   </label>
                   <input
                     type="text"
                     value={studentForm.nickname}
                     onChange={(e) => setStudentForm({ ...studentForm, nickname: e.target.value })}
-                    className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-navy"
+                    className="w-full rounded-xl border border-line px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand"
                   />
                 </div>
               </div>
 
               <div className="grid sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-ink mb-1">
                     Jenis Kelamin
                   </label>
-                  <select
+                  <SelectDropdown
+                    ariaLabel="Jenis Kelamin Murid"
                     value={studentForm.gender}
-                    onChange={(e) => setStudentForm({ ...studentForm, gender: e.target.value })}
-                    className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:border-navy"
-                  >
-                    <option value="P">Perempuan</option>
-                    <option value="L">Laki-laki</option>
-                  </select>
+                    onChange={(val) => setStudentForm({ ...studentForm, gender: val })}
+                    options={[
+                      { value: "P", label: "Perempuan" },
+                      { value: "L", label: "Laki-laki" },
+                    ]}
+                  />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-ink mb-1">
                     Tempat Lahir
                   </label>
                   <input
@@ -1230,11 +1227,11 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setStudentForm({ ...studentForm, birthPlace: e.target.value })
                     }
-                    className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-navy"
+                    className="w-full rounded-xl border border-line px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-ink mb-1">
                     Tanggal Lahir <span className="text-rose-600">*</span>
                   </label>
                   <input
@@ -1244,14 +1241,14 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setStudentForm({ ...studentForm, birthDate: e.target.value })
                     }
-                    className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-navy"
+                    className="w-full rounded-xl border border-line px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand"
                   />
                 </div>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-ink mb-1">
                     Nama Orang Tua / Wali <span className="text-rose-600">*</span>
                   </label>
                   <input
@@ -1261,11 +1258,11 @@ export function AdminDashboardClient({
                     onChange={(e) =>
                       setStudentForm({ ...studentForm, parentName: e.target.value })
                     }
-                    className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-navy"
+                    className="w-full rounded-xl border border-line px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-ink mb-1">
                     Nomor WhatsApp <span className="text-rose-600">*</span>
                   </label>
                   <input
@@ -1273,14 +1270,14 @@ export function AdminDashboardClient({
                     required
                     value={studentForm.whatsapp}
                     onChange={(e) => setStudentForm({ ...studentForm, whatsapp: e.target.value })}
-                    className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-navy"
+                    className="w-full rounded-xl border border-line px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand"
                   />
                 </div>
               </div>
 
               <div className="grid sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-ink mb-1">
                     Alamat <span className="text-rose-600">*</span>
                   </label>
                   <input
@@ -1288,35 +1285,36 @@ export function AdminDashboardClient({
                     required
                     value={studentForm.address}
                     onChange={(e) => setStudentForm({ ...studentForm, address: e.target.value })}
-                    className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-navy"
+                    className="w-full rounded-xl border border-line px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Status</label>
-                  <select
+                  <label className="block text-xs font-semibold text-ink mb-1">Status</label>
+                  <SelectDropdown
+                    ariaLabel="Status Murid"
                     value={studentForm.status}
-                    onChange={(e) => setStudentForm({ ...studentForm, status: e.target.value })}
-                    className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:border-navy"
-                  >
-                    <option value="AKTIF">AKTIF</option>
-                    <option value="LULUS">LULUS</option>
-                    <option value="PINDAH">PINDAH</option>
-                  </select>
+                    onChange={(val) => setStudentForm({ ...studentForm, status: val })}
+                    options={[
+                      { value: "AKTIF", label: "AKTIF" },
+                      { value: "LULUS", label: "LULUS" },
+                      { value: "PINDAH", label: "PINDAH" },
+                    ]}
+                  />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-200">
+              <div className="flex justify-end gap-2 pt-3 border-t border-line">
                 <button
                   type="button"
                   onClick={() => setStudentModalOpen(false)}
-                  className="px-4 py-2 text-xs font-medium text-slate-600 hover:text-navy"
+                  className="px-4 py-2 text-xs font-medium text-ink-muted hover:text-brand"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={studentSaving}
-                  className="bg-navy hover:bg-navy-dark disabled:opacity-60 text-white text-xs sm:text-sm font-semibold px-5 py-2 rounded transition-colors"
+                  className="bg-brand hover:bg-brand-dark disabled:opacity-60 text-white text-xs sm:text-sm font-semibold px-5 py-2 rounded-full transition-colors"
                 >
                   {studentSaving ? "Menyimpan..." : "Simpan Data Murid"}
                 </button>
@@ -1331,15 +1329,15 @@ export function AdminDashboardClient({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-brand-deep/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
           onClick={() => setTeacherModalOpen(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden my-8"
+            className="bg-white rounded-3xl max-w-lg w-full border border-line shadow-2xl my-8"
           >
-            <div className="bg-navy text-white px-6 py-4 flex items-center justify-between">
-              <h3 className="text-base font-bold">
+            <div className="bg-brand text-white px-6 py-4 rounded-t-3xl flex items-center justify-between">
+              <h3 className="font-display text-base font-bold">
                 {editingTeacher ? `Kelola Akun (${editingTeacher.username})` : "Tambah Akun Guru"}
               </h3>
               <button
@@ -1354,7 +1352,7 @@ export function AdminDashboardClient({
             <form onSubmit={handleSaveTeacher} className="p-6 space-y-4 text-xs sm:text-sm">
               {!editingTeacher && (
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-ink mb-1">
                     Username <span className="text-rose-600">*</span>
                   </label>
                   <input
@@ -1365,13 +1363,13 @@ export function AdminDashboardClient({
                       setTeacherForm({ ...teacherForm, username: e.target.value })
                     }
                     placeholder="Contoh: guru.baru"
-                    className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-navy"
+                    className="w-full rounded-xl border border-line px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand"
                   />
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-ink mb-1">
                   Nama Lengkap &amp; Gelar <span className="text-rose-600">*</span>
                 </label>
                 <input
@@ -1380,54 +1378,52 @@ export function AdminDashboardClient({
                   value={teacherForm.name}
                   onChange={(e) => setTeacherForm({ ...teacherForm, name: e.target.value })}
                   placeholder="Contoh: Nurul Kusmiati, S.Pd"
-                  className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-navy"
+                  className="w-full rounded-xl border border-line px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand"
                 />
               </div>
 
               <div className="grid sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Peran</label>
-                  <select
+                  <label className="block text-xs font-semibold text-ink mb-1">Peran</label>
+                  <SelectDropdown
+                    ariaLabel="Peran Akun"
                     value={teacherForm.role}
-                    onChange={(e) => setTeacherForm({ ...teacherForm, role: e.target.value })}
-                    className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:border-navy"
-                  >
-                    <option value="GURU">GURU</option>
-                    <option value="ADMIN">ADMIN</option>
-                  </select>
+                    onChange={(val) => setTeacherForm({ ...teacherForm, role: val })}
+                    options={[
+                      { value: "GURU", label: "GURU" },
+                      { value: "ADMIN", label: "ADMIN" },
+                    ]}
+                  />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-ink mb-1">
                     Rombel Ampuan
                   </label>
-                  <select
+                  <SelectDropdown
+                    ariaLabel="Rombel Ampuan"
                     value={teacherForm.rombel}
-                    onChange={(e) => setTeacherForm({ ...teacherForm, rombel: e.target.value })}
-                    className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:border-navy"
-                  >
-                    <option value="">Umum / Tidak Terikat</option>
-                    {ROMBEL_OPTIONS.map((r) => (
-                      <option key={r} value={r}>
-                        {r}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(val) => setTeacherForm({ ...teacherForm, rombel: val })}
+                    options={[
+                      { value: "", label: "Umum / Tidak Terikat" },
+                      ...ROMBEL_OPTIONS.map((r) => ({ value: r, label: r })),
+                    ]}
+                  />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Jabatan</label>
+                <label className="block text-xs font-semibold text-ink mb-1">Jabatan</label>
                 <input
                   type="text"
                   value={teacherForm.jabatan}
                   onChange={(e) => setTeacherForm({ ...teacherForm, jabatan: e.target.value })}
                   placeholder="Contoh: Guru Kelompok A-1"
-                  className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-navy"
+                  className="w-full rounded-xl border border-line px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-ink mb-1">
                   {editingTeacher
                     ? "Reset Kata Sandi (kosongkan jika tidak diubah)"
                     : "Kata Sandi Awal (min. 6 karakter)"}
@@ -1439,7 +1435,7 @@ export function AdminDashboardClient({
                   value={teacherForm.password}
                   onChange={(e) => setTeacherForm({ ...teacherForm, password: e.target.value })}
                   placeholder={editingTeacher ? "Biarkan kosong bila tetap" : "Minimal 6 karakter"}
-                  className="w-full rounded border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-navy"
+                  className="w-full rounded-xl border border-line px-3 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand"
                 />
               </div>
 
@@ -1456,18 +1452,18 @@ export function AdminDashboardClient({
                 </label>
               )}
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-200">
+              <div className="flex justify-end gap-2 pt-3 border-t border-line">
                 <button
                   type="button"
                   onClick={() => setTeacherModalOpen(false)}
-                  className="px-4 py-2 text-xs font-medium text-slate-600 hover:text-navy"
+                  className="px-4 py-2 text-xs font-medium text-ink-muted hover:text-brand"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={teacherSaving}
-                  className="bg-navy hover:bg-navy-dark disabled:opacity-60 text-white text-xs sm:text-sm font-semibold px-5 py-2 rounded transition-colors"
+                  className="bg-brand hover:bg-brand-dark disabled:opacity-60 text-white text-xs sm:text-sm font-semibold px-5 py-2 rounded-full transition-colors"
                 >
                   {teacherSaving ? "Menyimpan..." : "Simpan Akun"}
                 </button>

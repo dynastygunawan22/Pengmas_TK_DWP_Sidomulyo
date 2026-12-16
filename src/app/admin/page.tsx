@@ -60,7 +60,7 @@ export default async function AdminPage() {
   }));
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface">
+    <div className="min-h-screen flex flex-col bg-canvas">
       <TopUtilityBar active="portal" portalHref="/admin" portalLabel="Portal Admin" />
       <PortalHeader session={session} activeArea="admin" />
 

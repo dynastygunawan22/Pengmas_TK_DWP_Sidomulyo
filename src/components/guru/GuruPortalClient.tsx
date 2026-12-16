@@ -17,6 +17,7 @@ import {
 } from "@/lib/constants";
 import { SCHOOL_INFO, ROMBEL_LIST } from "@/data/schoolData";
 import { SchoolEmblem } from "@/components/SchoolEmblem";
+import { SelectDropdown } from "@/components/ui/SelectDropdown";
 
 export interface GuruAssessmentRecord {
   id: string;
@@ -252,62 +253,60 @@ export function GuruPortalClient({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 space-y-6">
       {/* Top Filter & Selection Strip */}
-      <div className="no-print bg-white rounded-xl border border-slate-200 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="no-print bg-white rounded-3xl border border-line p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
         <div className="flex flex-wrap items-center gap-3">
           <div>
-            <label className="block text-[11px] font-semibold uppercase text-slate-500 mb-1">
+            <label className="block text-[11px] font-semibold uppercase text-ink-subtle mb-1">
               Rombongan Belajar
             </label>
-            <select
+            <SelectDropdown
+              variant="filter"
+              ariaLabel="Filter Rombongan Belajar"
               value={rombelFilter}
-              onChange={(e) => setRombelFilter(e.target.value)}
-              className="rounded border border-slate-300 px-3 py-1.5 text-xs sm:text-sm bg-white focus:outline-none focus:border-navy"
-            >
-              <option value="ALL">Semua Rombel</option>
-              {ROMBEL_OPTIONS.map((r) => (
-                <option key={r} value={r}>
-                  {r}
-                </option>
-              ))}
-            </select>
+              onChange={(val) => setRombelFilter(val)}
+              options={[
+                { value: "ALL", label: "Semua Rombel" },
+                ...ROMBEL_OPTIONS.map((r) => ({ value: r, label: r })),
+              ]}
+            />
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold uppercase text-slate-500 mb-1">
+            <label className="block text-[11px] font-semibold uppercase text-ink-subtle mb-1">
               Periode Semester
             </label>
-            <select
+            <SelectDropdown
+              variant="filter"
+              ariaLabel="Pilih Periode Semester"
               value={semester}
-              onChange={(e) => {
-                const next = e.target.value as "Semester 1" | "Semester 2";
+              onChange={(val) => {
+                const next = val as "Semester 1" | "Semester 2";
                 setSemester(next);
                 void reloadForSemester(next);
               }}
-              className="rounded border border-slate-300 px-3 py-1.5 text-xs sm:text-sm bg-white focus:outline-none focus:border-navy"
-            >
-              {SEMESTER_OPTIONS.map((s) => (
-                <option key={s} value={s}>
-                  {s} ({CURRENT_ACADEMIC_YEAR})
-                </option>
-              ))}
-            </select>
+              options={SEMESTER_OPTIONS.map((s) => ({
+                value: s,
+                label: `${s} (${CURRENT_ACADEMIC_YEAR})`,
+              }))}
+            />
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-slate-600">
-          <FileText className="w-4 h-4 text-gold-text shrink-0" />
+        <div className="flex items-center gap-2 text-xs text-ink-muted">
+          <FileText className="w-4 h-4 text-accent-text shrink-0" />
           <span>
-            Format <strong>Penilaian Naratif PAUD</strong> (tanpa konversi otomatis nilai angka)
+            Format <strong className="text-ink">Penilaian Naratif PAUD</strong> (tanpa konversi
+            otomatis nilai angka)
           </span>
         </div>
       </div>
 
       {loadingList ? (
-        <div className="no-print bg-white rounded-xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+        <div className="no-print bg-white rounded-3xl border border-line p-10 text-center text-sm text-ink-muted">
           Memuat daftar murid dan penilaian...
         </div>
       ) : !selectedStudent ? (
-        <div className="no-print bg-white rounded-xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+        <div className="no-print bg-white rounded-3xl border border-line p-10 text-center text-sm text-ink-muted">
           Belum ada murid aktif pada rombongan belajar ini. Admin sekolah dapat menambahkan data
           murid melalui Dashboard Admin.
         </div>
@@ -316,12 +315,12 @@ export function GuruPortalClient({
           {/* LEFT COLUMN: NARRATIVE INPUT FORM (Hidden on Print) */}
           <div className="no-print lg:col-span-6 space-y-5">
             {/* Student Picker List */}
-            <div className="bg-white rounded-xl border border-slate-200 p-5">
+            <div className="bg-white rounded-3xl border border-line p-5 shadow-sm">
               <div className="flex items-center justify-between mb-3">
-                <h2 className="text-sm font-bold text-navy">
+                <h2 className="font-display text-sm font-bold text-ink">
                   Pilih Peserta Didik ({visibleStudents.length})
                 </h2>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-[11px] text-ink-subtle">
                   {semester} • {CURRENT_ACADEMIC_YEAR}
                 </span>
               </div>
@@ -334,16 +333,16 @@ export function GuruPortalClient({
                       key={student.id}
                       type="button"
                       onClick={() => setSelectedStudentId(student.id)}
-                      className={`text-left rounded-lg border px-3 py-2.5 transition-colors ${
+                      className={`text-left rounded-2xl border px-3 py-2.5 transition-colors ${
                         isSelected
-                          ? "bg-navy text-white border-navy"
-                          : "bg-surface hover:border-navy text-slate-800 border-slate-200"
+                          ? "bg-brand text-white border-brand shadow-sm"
+                          : "bg-canvas hover:border-brand text-ink border-line"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <p className="text-xs font-semibold truncate">{student.fullName}</p>
                         <span
-                          className={`text-[10px] font-semibold px-1.5 py-0.5 rounded shrink-0 ${
+                          className={`text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
                             status === "FINAL"
                               ? isSelected
                                 ? "bg-emerald-500/20 text-emerald-200"
@@ -354,7 +353,7 @@ export function GuruPortalClient({
                                 : "bg-amber-100 text-amber-800"
                               : isSelected
                               ? "bg-white/15 text-white/80"
-                              : "bg-slate-200 text-slate-600"
+                              : "bg-surface text-ink-muted"
                           }`}
                         >
                           {status === "FINAL" ? "Final" : status === "DRAFT" ? "Draft" : "Kosong"}
@@ -362,7 +361,7 @@ export function GuruPortalClient({
                       </div>
                       <p
                         className={`text-[11px] mt-0.5 ${
-                          isSelected ? "text-slate-300" : "text-slate-500"
+                          isSelected ? "text-white/75" : "text-ink-subtle"
                         }`}
                       >
                         {student.rombel} • {student.nis || "Tanpa NIS"}
@@ -374,14 +373,14 @@ export function GuruPortalClient({
             </div>
 
             {/* Narrative Assessment Form */}
-            <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-4">
+            <div className="bg-white rounded-3xl border border-line p-6 space-y-4 shadow-sm">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <h2 className="text-base font-bold text-navy">
+                  <h2 className="font-display text-base font-bold text-ink">
                     Input Penilaian Perkembangan Naratif
                   </h2>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    Murid: <strong className="text-navy">{selectedStudent.fullName}</strong> (
+                  <p className="text-xs text-ink-muted mt-0.5">
+                    Murid: <strong className="text-brand">{selectedStudent.fullName}</strong> (
                     {selectedStudent.rombel})
                   </p>
                 </div>
@@ -389,9 +388,9 @@ export function GuruPortalClient({
                   <button
                     type="button"
                     onClick={applyNarrativeStarter}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-navy bg-surface border border-slate-300 hover:border-navy px-2.5 py-1.5 rounded transition-colors"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand bg-canvas border border-line hover:border-brand px-3 py-1.5 rounded-full transition-colors"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-gold-text" />
+                    <Sparkles className="w-3.5 h-3.5 text-accent-text" />
                     Isi Kerangka Contoh
                   </button>
                 )}
@@ -400,7 +399,7 @@ export function GuruPortalClient({
               {feedback && (
                 <div
                   role="status"
-                  className={`flex items-start gap-2 rounded-lg border px-3.5 py-2.5 text-xs ${
+                  className={`flex items-start gap-2 rounded-xl border px-3.5 py-2.5 text-xs ${
                     feedback.type === "success"
                       ? "bg-emerald-50 border-emerald-200 text-emerald-900"
                       : "bg-rose-50 border-rose-200 text-rose-900"
@@ -417,7 +416,7 @@ export function GuruPortalClient({
 
               <div className="space-y-3.5 text-xs">
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">
+                  <label className="block font-semibold text-ink mb-1">
                     1. Nilai Agama dan Budi Pekerti <span className="text-rose-600">*</span>
                   </label>
                   <textarea
@@ -425,12 +424,12 @@ export function GuruPortalClient({
                     value={agamaBudiPekerti}
                     onChange={(e) => setAgamaBudiPekerti(e.target.value)}
                     placeholder="Deskripsikan perkembangan ibadah harian, doa, akhlak mulia, rasa syukur, dan kepedulian anak..."
-                    className="w-full rounded border border-slate-300 p-2.5 text-xs leading-relaxed focus:outline-none focus:border-navy"
+                    className="w-full rounded-xl border border-line p-2.5 text-xs leading-relaxed focus:outline-none focus:border-brand"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">
+                  <label className="block font-semibold text-ink mb-1">
                     2. Jati Diri &amp; Sosial-Emosional <span className="text-rose-600">*</span>
                   </label>
                   <textarea
@@ -438,12 +437,12 @@ export function GuruPortalClient({
                     value={jatiDiri}
                     onChange={(e) => setJatiDiri(e.target.value)}
                     placeholder="Deskripsikan kemandirian, regulasi emosi, interaksi dengan teman, dan motorik kasar/halus..."
-                    className="w-full rounded border border-slate-300 p-2.5 text-xs leading-relaxed focus:outline-none focus:border-navy"
+                    className="w-full rounded-xl border border-line p-2.5 text-xs leading-relaxed focus:outline-none focus:border-brand"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">
+                  <label className="block font-semibold text-ink mb-1">
                     3. Dasar Literasi, Matematika, Sains, Teknologi, Rekayasa &amp; Seni{" "}
                     <span className="text-rose-600">*</span>
                   </label>
@@ -452,12 +451,12 @@ export function GuruPortalClient({
                     value={literasiSteams}
                     onChange={(e) => setLiterasiSteams(e.target.value)}
                     placeholder="Deskripsikan minat baca, komunikasi lisan, eksplorasi STEAM, pemecahan masalah, dan kreativitas seni..."
-                    className="w-full rounded border border-slate-300 p-2.5 text-xs leading-relaxed focus:outline-none focus:border-navy"
+                    className="w-full rounded-xl border border-line p-2.5 text-xs leading-relaxed focus:outline-none focus:border-brand"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">
+                  <label className="block font-semibold text-ink mb-1">
                     4. Kegiatan Kokurikuler (7 KAIH) &amp; Ekstrakurikuler
                   </label>
                   <textarea
@@ -465,12 +464,12 @@ export function GuruPortalClient({
                     value={kokurikulerEkstra}
                     onChange={(e) => setKokurikulerEkstra(e.target.value)}
                     placeholder="Catatan kegiatan BTQ, Tari Daerah, Pengenalan Komputer, Bhs. Inggris, ODL, atau 7 KAIH..."
-                    className="w-full rounded border border-slate-300 p-2.5 text-xs leading-relaxed focus:outline-none focus:border-navy"
+                    className="w-full rounded-xl border border-line p-2.5 text-xs leading-relaxed focus:outline-none focus:border-brand"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">
+                  <label className="block font-semibold text-ink mb-1">
                     5. Catatan &amp; Rekomendasi Guru untuk Orang Tua
                   </label>
                   <textarea
@@ -478,13 +477,13 @@ export function GuruPortalClient({
                     value={catatanGuru}
                     onChange={(e) => setCatatanGuru(e.target.value)}
                     placeholder="Saran pendampingan hangat yang dapat dilanjutkan orang tua di rumah..."
-                    className="w-full rounded border border-slate-300 p-2.5 text-xs leading-relaxed focus:outline-none focus:border-navy"
+                    className="w-full rounded-xl border border-line p-2.5 text-xs leading-relaxed focus:outline-none focus:border-brand"
                   />
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">
+                    <label className="block font-semibold text-ink mb-1">
                       Tinggi Badan (cm)
                     </label>
                     <input
@@ -494,11 +493,11 @@ export function GuruPortalClient({
                       value={tinggiBadanCm}
                       onChange={(e) => setTinggiBadanCm(e.target.value)}
                       placeholder="105"
-                      className="w-full rounded border border-slate-300 px-2.5 py-2 text-xs focus:outline-none focus:border-navy"
+                      className="w-full rounded-xl border border-line px-2.5 py-2 text-xs focus:outline-none focus:border-brand"
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">
+                    <label className="block font-semibold text-ink mb-1">
                       Berat Badan (kg)
                     </label>
                     <input
@@ -509,45 +508,45 @@ export function GuruPortalClient({
                       value={beratBadanKg}
                       onChange={(e) => setBeratBadanKg(e.target.value)}
                       placeholder="16.5"
-                      className="w-full rounded border border-slate-300 px-2.5 py-2 text-xs focus:outline-none focus:border-navy"
+                      className="w-full rounded-xl border border-line px-2.5 py-2 text-xs focus:outline-none focus:border-brand"
                     />
                   </div>
-                  <div className="col-span-2 sm:col-span-1">
-                    <label className="block font-semibold text-slate-700 mb-1">
+                  <div className="col-span-2">
+                    <label className="block font-semibold text-ink mb-1">
                       Tempat &amp; Tgl Rapor
                     </label>
                     <input
                       type="text"
                       value={reportDate}
                       onChange={(e) => setReportDate(e.target.value)}
-                      className="w-full rounded border border-slate-300 px-2.5 py-2 text-xs focus:outline-none focus:border-navy"
+                      className="w-full rounded-xl border border-line px-2.5 py-2 text-xs focus:outline-none focus:border-brand"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-3 gap-3">
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Sakit (hari)</label>
+                    <label className="block font-semibold text-ink mb-1">Sakit (hari)</label>
                     <input
                       type="number"
                       min={0}
                       value={sakitDays}
                       onChange={(e) => setSakitDays(e.target.value)}
-                      className="w-full rounded border border-slate-300 px-2.5 py-2 text-xs focus:outline-none focus:border-navy"
+                      className="w-full rounded-xl border border-line px-2.5 py-2 text-xs focus:outline-none focus:border-brand"
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">Izin (hari)</label>
+                    <label className="block font-semibold text-ink mb-1">Izin (hari)</label>
                     <input
                       type="number"
                       min={0}
                       value={izinDays}
                       onChange={(e) => setIzinDays(e.target.value)}
-                      className="w-full rounded border border-slate-300 px-2.5 py-2 text-xs focus:outline-none focus:border-navy"
+                      className="w-full rounded-xl border border-line px-2.5 py-2 text-xs focus:outline-none focus:border-brand"
                     />
                   </div>
                   <div>
-                    <label className="block font-semibold text-slate-700 mb-1">
+                    <label className="block font-semibold text-ink mb-1">
                       Tanpa Ket. (hari)
                     </label>
                     <input
@@ -555,7 +554,7 @@ export function GuruPortalClient({
                       min={0}
                       value={tanpaKeteranganDays}
                       onChange={(e) => setTanpaKeteranganDays(e.target.value)}
-                      className="w-full rounded border border-slate-300 px-2.5 py-2 text-xs focus:outline-none focus:border-navy"
+                      className="w-full rounded-xl border border-line px-2.5 py-2 text-xs focus:outline-none focus:border-brand"
                     />
                   </div>
                 </div>
@@ -566,7 +565,7 @@ export function GuruPortalClient({
                   type="button"
                   disabled={saving}
                   onClick={() => handleSave("DRAFT")}
-                  className="inline-flex items-center justify-center gap-1.5 border border-navy text-navy hover:bg-surface disabled:opacity-60 text-xs font-semibold px-4 py-2.5 rounded transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 border border-brand text-brand hover:bg-canvas disabled:opacity-60 text-xs font-semibold px-4 py-2.5 rounded-full transition-colors"
                 >
                   <Save className="w-3.5 h-3.5" />
                   Simpan Draft
@@ -575,7 +574,7 @@ export function GuruPortalClient({
                   type="button"
                   disabled={saving}
                   onClick={() => handleSave("FINAL")}
-                  className="inline-flex items-center justify-center gap-1.5 bg-navy hover:bg-navy-dark disabled:opacity-60 text-white text-xs font-semibold px-4 py-2.5 rounded transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 bg-brand hover:bg-brand-dark disabled:opacity-60 text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-colors"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   {saving ? "Menyimpan..." : "Simpan Final"}
@@ -583,7 +582,7 @@ export function GuruPortalClient({
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 bg-gold hover:bg-gold-hover text-white text-xs font-bold px-4 py-2.5 rounded transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-bold px-4 py-2.5 rounded-full transition-colors"
                 >
                   <Printer className="w-4 h-4" />
                   Cetak / Simpan PDF
@@ -594,46 +593,46 @@ export function GuruPortalClient({
 
           {/* RIGHT COLUMN: LIVE OFFICIAL PAUD REPORT CARD PREVIEW (Printed cleanly to A4 PDF) */}
           <div className="lg:col-span-6">
-            <div className="print-clean-card bg-white rounded-xl border border-slate-300 p-6 sm:p-8 shadow-sm space-y-5">
+            <div className="print-clean-card bg-white rounded-3xl border border-line p-6 sm:p-8 shadow-sm space-y-5">
               {/* Kop Surat Resmi */}
-              <div className="border-b-2 border-navy pb-4 flex items-center gap-4">
+              <div className="border-b-2 border-brand pb-4 flex items-center gap-4">
                 <div className="w-12 h-12 shrink-0 flex items-center justify-center">
                   <SchoolEmblem className="w-11 h-11" />
                 </div>
                 <div className="flex-1 text-center pr-8 sm:pr-12">
-                  <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">
+                  <p className="text-[11px] font-semibold uppercase tracking-widest text-ink-subtle">
                     Laporan Perkembangan Peserta Didik PAUD
                   </p>
-                  <h3 className="text-sm sm:text-base font-bold text-navy uppercase mt-0.5">
+                  <h3 className="text-sm sm:text-base font-bold text-brand uppercase mt-0.5">
                     {SCHOOL_INFO.fullName}
                   </h3>
-                  <p className="text-[11px] text-slate-600 mt-0.5">
+                  <p className="text-[11px] text-ink-muted mt-0.5">
                     NPSN {SCHOOL_INFO.npsn} • {SCHOOL_INFO.address}
                   </p>
                 </div>
               </div>
 
               {/* Identitas Murid */}
-              <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-xs bg-surface p-4 rounded border border-slate-200">
+              <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-xs bg-canvas p-4 rounded-xl border border-line">
                 <div>
-                  <span className="text-slate-500">Nama Peserta Didik:</span>
-                  <p className="font-bold text-navy">{selectedStudent.fullName}</p>
+                  <span className="text-ink-subtle">Nama Peserta Didik:</span>
+                  <p className="font-bold text-brand">{selectedStudent.fullName}</p>
                 </div>
                 <div>
-                  <span className="text-slate-500">Periode Laporan:</span>
-                  <p className="font-bold text-navy">
+                  <span className="text-ink-subtle">Periode Laporan:</span>
+                  <p className="font-bold text-brand">
                     {semester} • TA {CURRENT_ACADEMIC_YEAR}
                   </p>
                 </div>
                 <div>
-                  <span className="text-slate-500">NIS / Kelompok:</span>
-                  <p className="font-semibold text-slate-800">
+                  <span className="text-ink-subtle">NIS / Kelompok:</span>
+                  <p className="font-semibold text-ink">
                     {selectedStudent.nis || "-"} / {selectedStudent.rombel}
                   </p>
                 </div>
                 <div>
-                  <span className="text-slate-500">Tempat, Tanggal Lahir:</span>
-                  <p className="font-medium text-slate-800">
+                  <span className="text-ink-subtle">Tempat, Tanggal Lahir:</span>
+                  <p className="font-medium text-ink">
                     {selectedStudent.birthPlace || "Sidoarjo"},{" "}
                     {formatTanggalIndonesia(selectedStudent.birthDate)}
                   </p>
@@ -642,35 +641,35 @@ export function GuruPortalClient({
 
               {/* Capaian Pembelajaran Naratif */}
               <div className="space-y-3 text-xs leading-relaxed">
-                <div className="border border-slate-200 rounded p-3.5 break-inside-avoid">
-                  <p className="font-bold text-navy mb-1">1. Nilai Agama dan Budi Pekerti</p>
-                  <p className="text-slate-700 whitespace-pre-line">
+                <div className="border border-line rounded-xl p-3.5 break-inside-avoid">
+                  <p className="font-bold text-brand mb-1">1. Nilai Agama dan Budi Pekerti</p>
+                  <p className="text-ink-muted whitespace-pre-line">
                     {agamaBudiPekerti || (
-                      <span className="italic text-slate-400">
+                      <span className="italic text-ink-subtle">
                         Belum diisi — tulis narasi perkembangan anak pada formulir di samping.
                       </span>
                     )}
                   </p>
                 </div>
 
-                <div className="border border-slate-200 rounded p-3.5 break-inside-avoid">
-                  <p className="font-bold text-navy mb-1">2. Jati Diri &amp; Sosial-Emosional</p>
-                  <p className="text-slate-700 whitespace-pre-line">
+                <div className="border border-line rounded-xl p-3.5 break-inside-avoid">
+                  <p className="font-bold text-brand mb-1">2. Jati Diri &amp; Sosial-Emosional</p>
+                  <p className="text-ink-muted whitespace-pre-line">
                     {jatiDiri || (
-                      <span className="italic text-slate-400">
+                      <span className="italic text-ink-subtle">
                         Belum diisi — tulis narasi perkembangan anak pada formulir di samping.
                       </span>
                     )}
                   </p>
                 </div>
 
-                <div className="border border-slate-200 rounded p-3.5 break-inside-avoid">
-                  <p className="font-bold text-navy mb-1">
+                <div className="border border-line rounded-xl p-3.5 break-inside-avoid">
+                  <p className="font-bold text-brand mb-1">
                     3. Dasar-Dasar Literasi, Matematika, Sains, Teknologi, Rekayasa &amp; Seni
                   </p>
-                  <p className="text-slate-700 whitespace-pre-line">
+                  <p className="text-ink-muted whitespace-pre-line">
                     {literasiSteams || (
-                      <span className="italic text-slate-400">
+                      <span className="italic text-ink-subtle">
                         Belum diisi — tulis narasi perkembangan anak pada formulir di samping.
                       </span>
                     )}
@@ -678,73 +677,83 @@ export function GuruPortalClient({
                 </div>
 
                 {kokurikulerEkstra && (
-                  <div className="border border-slate-200 rounded p-3.5 break-inside-avoid">
-                    <p className="font-bold text-navy mb-1">
+                  <div className="border border-line rounded-xl p-3.5 break-inside-avoid">
+                    <p className="font-bold text-brand mb-1">
                       4. Kokurikuler (7 KAIH) &amp; Ekstrakurikuler
                     </p>
-                    <p className="text-slate-700 whitespace-pre-line">{kokurikulerEkstra}</p>
+                    <p className="text-ink-muted whitespace-pre-line">{kokurikulerEkstra}</p>
                   </div>
                 )}
 
                 {catatanGuru && (
-                  <div className="border border-slate-200 bg-surface rounded p-3.5 break-inside-avoid">
-                    <p className="font-bold text-navy mb-1">
+                  <div className="border border-line bg-canvas rounded-xl p-3.5 break-inside-avoid">
+                    <p className="font-bold text-brand mb-1">
                       Catatan &amp; Rekomendasi untuk Orang Tua
                     </p>
-                    <p className="text-slate-700 whitespace-pre-line">{catatanGuru}</p>
+                    <p className="text-ink-muted whitespace-pre-line">{catatanGuru}</p>
                   </div>
                 )}
               </div>
 
               {/* Ringkasan Pertumbuhan & Kehadiran */}
               <div className="grid grid-cols-2 gap-3 text-xs break-inside-avoid">
-                <div className="border border-slate-200 rounded p-3">
-                  <p className="font-bold text-navy mb-1.5">Pertumbuhan Fisik</p>
-                  <div className="flex justify-between text-slate-700">
+                <div className="border border-line rounded-xl p-3">
+                  <p className="font-bold text-brand mb-1.5">Pertumbuhan Fisik</p>
+                  <div className="flex justify-between text-ink-muted">
                     <span>Tinggi Badan</span>
-                    <strong>{tinggiBadanCm ? `${tinggiBadanCm} cm` : "-"}</strong>
+                    <strong className="text-ink">
+                      {tinggiBadanCm ? `${tinggiBadanCm} cm` : "-"}
+                    </strong>
                   </div>
-                  <div className="flex justify-between text-slate-700 mt-1">
+                  <div className="flex justify-between text-ink-muted mt-1">
                     <span>Berat Badan</span>
-                    <strong>{beratBadanKg ? `${beratBadanKg} kg` : "-"}</strong>
+                    <strong className="text-ink">
+                      {beratBadanKg ? `${beratBadanKg} kg` : "-"}
+                    </strong>
                   </div>
                 </div>
 
-                <div className="border border-slate-200 rounded p-3">
-                  <p className="font-bold text-navy mb-1.5">Rekap Kehadiran</p>
-                  <div className="flex justify-between text-slate-700">
+                <div className="border border-line rounded-xl p-3">
+                  <p className="font-bold text-brand mb-1.5">Rekap Kehadiran</p>
+                  <div className="flex justify-between text-ink-muted">
                     <span>Sakit / Izin</span>
-                    <strong>
+                    <strong className="text-ink">
                       {sakitDays || 0} / {izinDays || 0} hari
                     </strong>
                   </div>
-                  <div className="flex justify-between text-slate-700 mt-1">
+                  <div className="flex justify-between text-ink-muted mt-1">
                     <span>Tanpa Keterangan</span>
-                    <strong>{tanpaKeteranganDays || 0} hari</strong>
+                    <strong className="text-ink">{tanpaKeteranganDays || 0} hari</strong>
                   </div>
                 </div>
               </div>
 
               {/* Blok Tanda Tangan */}
-              <div className="pt-4 grid grid-cols-3 gap-3 text-[11px] text-slate-700 text-center break-inside-avoid">
-                <div>
-                  <p>Mengetahui,</p>
-                  <p>Orang Tua / Wali</p>
-                  <p className="font-semibold text-slate-900 mt-12 border-t border-slate-300 pt-1 mx-2">
+              <div className="pt-4 grid grid-cols-3 gap-3 text-[11px] text-ink-muted text-center break-inside-avoid">
+                <div className="flex flex-col justify-between">
+                  <div>
+                    <p>Mengetahui,</p>
+                    <p>Orang Tua / Wali</p>
+                  </div>
+                  <p className="font-semibold text-ink mt-12 border-t border-line pt-1 mx-2">
                     {selectedStudent.parentName}
                   </p>
                 </div>
-                <div>
-                  <p>Mengetahui,</p>
-                  <p>Kepala {SCHOOL_INFO.shortName}</p>
-                  <p className="font-semibold text-slate-900 mt-12 border-t border-slate-300 pt-1 mx-2">
+                <div className="flex flex-col justify-between">
+                  <div>
+                    <p>Mengetahui,</p>
+                    <p>Kepala {SCHOOL_INFO.shortName}</p>
+                  </div>
+                  <p className="font-semibold text-ink mt-12 border-t border-line pt-1 mx-2">
                     {SCHOOL_INFO.principal}
                   </p>
                 </div>
-                <div>
-                  <p>{reportDate || DEFAULT_REPORT_DATE}</p>
-                  <p>Wali {selectedStudent.rombel}</p>
-                  <p className="font-semibold text-slate-900 mt-12 border-t border-slate-300 pt-1 mx-2">
+                <div className="flex flex-col justify-between">
+                  <div>
+                    <p>{reportDate || DEFAULT_REPORT_DATE}</p>
+                    <p>Wali {selectedStudent.rombel}</p>
+                  </div>
+                  <p className="font-semibold text-ink mt-12 border-t border-line pt-1 mx-2">
                     {waliKelasDisplay}
                   </p>
                 </div>

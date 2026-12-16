@@ -13,11 +13,11 @@ export function TopUtilityBar({
   portalLabel = "Portal Guru & Admin",
 }: TopUtilityBarProps) {
   return (
-    <div className="no-print bg-navy text-slate-200 border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[36px] py-1.5 flex items-center justify-center md:justify-between gap-3 text-[11px] sm:text-xs">
-        <div className="hidden md:flex items-center gap-3 text-slate-300 min-w-0">
-          <span className="shrink-0">NPSN {SCHOOL_INFO.npsn}</span>
-          <span className="text-white/25">|</span>
+    <div className="no-print bg-brand-deep text-white/80 border-b border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[38px] py-1.5 flex items-center justify-center md:justify-between gap-3 text-[11px] sm:text-xs">
+        <div className="hidden md:flex items-center gap-3 text-white/75 min-w-0">
+          <span className="shrink-0 font-medium text-white/90">NPSN {SCHOOL_INFO.npsn}</span>
+          <span className="text-white/25">•</span>
           <span className="truncate">{SCHOOL_INFO.shortLocation}</span>
         </div>
         <nav
@@ -28,8 +28,8 @@ export function TopUtilityBar({
             href="/"
             className={
               active === "public"
-                ? "text-gold font-semibold"
-                : "text-slate-300 hover:text-white transition-colors"
+                ? "text-accent font-semibold"
+                : "text-white/75 hover:text-white transition-colors"
             }
           >
             Beranda
@@ -39,8 +39,8 @@ export function TopUtilityBar({
             href="/pmb"
             className={
               active === "pmb"
-                ? "text-gold font-semibold"
-                : "text-slate-300 hover:text-white transition-colors"
+                ? "text-accent font-semibold"
+                : "text-white/75 hover:text-white transition-colors"
             }
           >
             PMB Online
@@ -50,8 +50,8 @@ export function TopUtilityBar({
             href={portalHref}
             className={
               active === "portal"
-                ? "text-gold font-semibold"
-                : "text-slate-300 hover:text-white transition-colors"
+                ? "text-accent font-semibold"
+                : "text-white/75 hover:text-white transition-colors"
             }
           >
             <span className="sm:hidden">Portal Internal</span>

@@ -3,8 +3,8 @@ export function SchoolEmblem({ className = "w-8 h-8" }: { className?: string }) 
     <svg viewBox="0 0 36 36" className={className} fill="none" aria-hidden="true">
       <path
         d="M18 3L5 8v10c0 8 5.5 13.5 13 15 7.5-1.5 13-7 13-15V8L18 3z"
-        fill="#1B2559"
-        stroke="#F2A900"
+        fill="#1B4D46"
+        stroke="#E59412"
         strokeWidth="2"
       />
       <path

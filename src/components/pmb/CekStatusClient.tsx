@@ -171,36 +171,40 @@ export function CekStatusClient() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 mt-8 space-y-6">
-      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+      <div className="bg-white rounded-3xl border border-line overflow-hidden shadow-sm">
         {/* Mode Switcher Tabs */}
         <div
           role="tablist"
           aria-label="Mode Pelacakan Pendaftaran"
-          className="grid grid-cols-2 border-b border-slate-200 bg-surface text-xs sm:text-sm"
+          className="grid grid-cols-2 border-b border-line bg-surface text-xs sm:text-sm"
         >
           <button
+            id="pmb-tab-check"
             type="button"
             role="tab"
             aria-selected={mode === "check"}
+            aria-controls="pmb-panel-check"
             onClick={() => setMode("check")}
             className={`flex items-center justify-center gap-2 py-3.5 px-4 font-semibold transition-colors border-b-2 ${
               mode === "check"
-                ? "bg-white text-navy border-gold"
-                : "text-slate-600 border-transparent hover:text-navy"
+                ? "bg-white text-brand border-accent"
+                : "text-ink-muted border-transparent hover:text-ink"
             }`}
           >
             <Search className="w-4 h-4" />
             Cek Status Pendaftaran
           </button>
           <button
+            id="pmb-tab-recover"
             type="button"
             role="tab"
             aria-selected={mode === "recover"}
+            aria-controls="pmb-panel-recover"
             onClick={() => setMode("recover")}
             className={`flex items-center justify-center gap-2 py-3.5 px-4 font-semibold transition-colors border-b-2 ${
               mode === "recover"
-                ? "bg-white text-navy border-gold"
-                : "text-slate-600 border-transparent hover:text-navy"
+                ? "bg-white text-brand border-accent"
+                : "text-ink-muted border-transparent hover:text-ink"
             }`}
           >
             <HelpCircle className="w-4 h-4" />
@@ -210,9 +214,14 @@ export function CekStatusClient() {
 
         {/* ================= TAB 1: CEK STATUS ================= */}
         {mode === "check" && (
-          <div className="p-6 sm:p-8">
-            <h2 className="text-lg font-bold text-navy">Lacak Status Pendaftaran</h2>
-            <p className="text-xs text-slate-500 mt-1 mb-4">
+          <div
+            id="pmb-panel-check"
+            role="tabpanel"
+            aria-labelledby="pmb-tab-check"
+            className="p-6 sm:p-8"
+          >
+            <h2 className="font-display text-lg font-bold text-ink">Lacak Status Pendaftaran</h2>
+            <p className="text-xs text-ink-muted mt-1 mb-4">
               Masukkan nomor pendaftaran yang diperoleh setelah mengisi formulir PMB online (contoh
               data:{" "}
               <button
@@ -221,7 +230,7 @@ export function CekStatusClient() {
                   setQueryNo("PMB-2026-001");
                   void lookupStatus("PMB-2026-001");
                 }}
-                className="bg-slate-100 hover:bg-slate-200 text-navy font-mono px-1.5 py-0.5 rounded"
+                className="bg-surface hover:bg-brand-tint text-brand font-mono px-1.5 py-0.5 rounded"
               >
                 PMB-2026-001
               </button>
@@ -232,7 +241,7 @@ export function CekStatusClient() {
                   setQueryNo("PMB-2026-002");
                   void lookupStatus("PMB-2026-002");
                 }}
-                className="bg-slate-100 hover:bg-slate-200 text-navy font-mono px-1.5 py-0.5 rounded"
+                className="bg-surface hover:bg-brand-tint text-brand font-mono px-1.5 py-0.5 rounded"
               >
                 PMB-2026-002
               </button>
@@ -243,7 +252,7 @@ export function CekStatusClient() {
                   setQueryNo("PMB-2026-003");
                   void lookupStatus("PMB-2026-003");
                 }}
-                className="bg-slate-100 hover:bg-slate-200 text-navy font-mono px-1.5 py-0.5 rounded"
+                className="bg-surface hover:bg-brand-tint text-brand font-mono px-1.5 py-0.5 rounded"
               >
                 PMB-2026-003
               </button>
@@ -252,9 +261,9 @@ export function CekStatusClient() {
 
             {/* Shortcut otomatis jika baru mendaftar dari perangkat yang sama */}
             {savedLocalNo && (
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-amber-50/80 border border-gold/50 px-3.5 py-2.5 text-xs">
-                <div className="flex items-center gap-2 text-navy">
-                  <History className="w-4 h-4 text-gold-text shrink-0" />
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-accent-soft border border-accent/40 px-3.5 py-2.5 text-xs">
+                <div className="flex items-center gap-2 text-ink">
+                  <History className="w-4 h-4 text-accent-text shrink-0" />
                   <span>
                     Pendaftaran terakhir di perangkat ini:{" "}
                     <strong className="font-mono">{savedLocalNo}</strong>
@@ -266,7 +275,7 @@ export function CekStatusClient() {
                     setQueryNo(savedLocalNo);
                     void lookupStatus(savedLocalNo);
                   }}
-                  className="font-semibold text-navy underline hover:text-gold-text"
+                  className="font-semibold text-brand underline hover:text-accent-text"
                 >
                   Cek Nomor Ini
                 </button>
@@ -279,24 +288,24 @@ export function CekStatusClient() {
                 value={queryNo}
                 onChange={(e) => setQueryNo(e.target.value)}
                 placeholder="Masukkan nomor pendaftaran, misal: PMB-2026-001"
-                className="flex-1 rounded-lg border border-slate-300 px-4 py-2.5 text-sm uppercase focus:outline-none focus:border-navy"
+                className="flex-1 rounded-xl border border-line px-4 py-2.5 text-sm uppercase focus:outline-none focus:border-brand"
               />
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-dark disabled:opacity-60 text-white text-sm font-semibold px-6 py-2.5 rounded-lg transition-colors"
+                className="inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark disabled:opacity-60 text-white text-sm font-semibold px-6 py-2.5 rounded-full transition-colors"
               >
                 <Search className="w-4 h-4" />
                 {loading ? "Mencari..." : "Cek Status"}
               </button>
             </form>
 
-            <div className="mt-3 flex items-center gap-1.5 text-xs text-slate-600">
+            <div className="mt-3 flex items-center gap-1.5 text-xs text-ink-muted">
               <span>Lupa atau belum sempat mencatat nomor pendaftaran?</span>
               <button
                 type="button"
                 onClick={() => setMode("recover")}
-                className="font-semibold text-gold-text hover:text-navy underline"
+                className="font-semibold text-accent-text hover:text-brand underline"
               >
                 Cari nomor Anda di sini
               </button>
@@ -305,7 +314,7 @@ export function CekStatusClient() {
             {error && (
               <div
                 role="alert"
-                className="mt-5 flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800"
+                className="mt-5 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-800"
               >
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
                 <span>{error}</span>
@@ -313,11 +322,11 @@ export function CekStatusClient() {
             )}
 
             {result && statusMeta && (
-              <div className="mt-6 rounded-xl border border-slate-200 bg-surface p-5 sm:p-6 space-y-5">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+              <div className="mt-6 rounded-2xl border border-line bg-canvas p-5 sm:p-6 space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-line">
                   <div>
-                    <p className="text-xs text-slate-500">Nomor Pendaftaran</p>
-                    <p className="text-xl font-mono font-bold text-navy tracking-wide">
+                    <p className="text-xs text-ink-subtle">Nomor Pendaftaran</p>
+                    <p className="text-xl font-mono font-bold text-brand tracking-wide">
                       {result.registrationNo}
                     </p>
                   </div>
@@ -330,32 +339,32 @@ export function CekStatusClient() {
 
                 <div className="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
                   <div>
-                    <p className="text-xs text-slate-500">Nama Calon Murid</p>
-                    <p className="font-semibold text-navy mt-0.5">{result.childFullName}</p>
+                    <p className="text-xs text-ink-subtle">Nama Calon Murid</p>
+                    <p className="font-semibold text-ink mt-0.5">{result.childFullName}</p>
                   </div>
                   <div>
-                    <p className="text-xs text-slate-500">Pilihan Kelompok / Tahun Ajaran</p>
-                    <p className="font-semibold text-navy mt-0.5">
+                    <p className="text-xs text-ink-subtle">Pilihan Kelompok / Tahun Ajaran</p>
+                    <p className="font-semibold text-ink mt-0.5">
                       {result.targetGroup} • TA {result.academicYear}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-slate-500">Tanggal Daftar</p>
-                    <p className="text-slate-700 mt-0.5">
+                    <p className="text-xs text-ink-subtle">Tanggal Daftar</p>
+                    <p className="text-ink-muted mt-0.5">
                       {formatTanggalIndonesia(result.createdAt)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-slate-500">Pembaruan Terakhir</p>
-                    <p className="text-slate-700 mt-0.5">
+                    <p className="text-xs text-ink-subtle">Pembaruan Terakhir</p>
+                    <p className="text-ink-muted mt-0.5">
                       {formatTanggalIndonesia(result.updatedAt)}
                     </p>
                   </div>
                 </div>
 
-                <div className="bg-white rounded-lg border border-slate-200 p-4 space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-bold text-navy">
-                    <FileCheck2 className="w-4 h-4 text-gold-text" />
+                <div className="bg-white rounded-2xl border border-line p-4 space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-bold text-ink">
+                    <FileCheck2 className="w-4 h-4 text-accent-text" />
                     <span>Kelengkapan Verifikasi Berkas Administrasi</span>
                   </div>
                   <div className="grid sm:grid-cols-3 gap-2.5 text-xs">
@@ -366,16 +375,16 @@ export function CekStatusClient() {
                     ].map((doc) => (
                       <div
                         key={doc.label}
-                        className={`flex items-center gap-2 rounded px-3 py-2 border ${
+                        className={`flex items-center gap-2 rounded-xl px-3 py-2 border ${
                           doc.ok
                             ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                            : "bg-slate-50 border-slate-200 text-slate-600"
+                            : "bg-canvas border-line text-ink-muted"
                         }`}
                       >
                         {doc.ok ? (
                           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                         ) : (
-                          <Clock className="w-4 h-4 text-slate-400 shrink-0" />
+                          <Clock className="w-4 h-4 text-ink-subtle shrink-0" />
                         )}
                         <span className="font-medium">{doc.label}</span>
                       </div>
@@ -383,20 +392,20 @@ export function CekStatusClient() {
                   </div>
                 </div>
 
-                <div className="text-xs text-slate-600 space-y-2">
+                <div className="text-xs text-ink-muted space-y-2">
                   <p className="leading-relaxed">
-                    <strong className="text-navy">Keterangan Status:</strong>{" "}
+                    <strong className="text-ink">Keterangan Status:</strong>{" "}
                     {statusMeta.description}
                   </p>
                   {result.adminNotes && (
-                    <div className="rounded bg-white border border-slate-200 p-3.5">
-                      <p className="font-semibold text-navy mb-0.5">Catatan Admin Sekolah:</p>
-                      <p className="text-slate-700 leading-relaxed">{result.adminNotes}</p>
+                    <div className="rounded-xl bg-white border border-line p-3.5">
+                      <p className="font-semibold text-ink mb-0.5">Catatan Admin Sekolah:</p>
+                      <p className="text-ink-muted leading-relaxed">{result.adminNotes}</p>
                     </div>
                   )}
                 </div>
 
-                <div className="rounded bg-white border-l-4 border-gold p-3.5 text-xs text-slate-600">
+                <div className="rounded-xl bg-white border-l-4 border-accent p-3.5 text-xs text-ink-muted">
                   Nomor pendaftaran hanya berfungsi untuk pencatatan dan pelacakan status,{" "}
                   <strong>bukan bukti penerimaan final</strong>. Untuk informasi lebih lanjut,
                   hubungi WhatsApp resmi sekolah di{" "}
@@ -404,7 +413,7 @@ export function CekStatusClient() {
                     href={SCHOOL_INFO.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-navy hover:underline"
+                    className="font-semibold text-brand hover:underline"
                   >
                     {SCHOOL_INFO.whatsappDisplay}
                   </a>
@@ -417,13 +426,20 @@ export function CekStatusClient() {
 
         {/* ================= TAB 2: LUPA NOMOR PENDAFTARAN ================= */}
         {mode === "recover" && (
-          <div className="p-6 sm:p-8 space-y-5">
+          <div
+            id="pmb-panel-recover"
+            role="tabpanel"
+            aria-labelledby="pmb-tab-recover"
+            className="p-6 sm:p-8 space-y-5"
+          >
             <div>
-              <h2 className="text-lg font-bold text-navy">Temukan Kembali Nomor Pendaftaran</h2>
-              <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+              <h2 className="font-display text-lg font-bold text-ink">
+                Temukan Kembali Nomor Pendaftaran
+              </h2>
+              <p className="text-xs text-ink-muted mt-1 leading-relaxed">
                 Demi menjaga privasi data calon peserta didik, masukkan{" "}
-                <strong>3 data verifikasi</strong> berikut sama persis seperti saat mengisi formulir
-                PMB online.
+                <strong className="text-ink">3 data verifikasi</strong> berikut sama persis seperti
+                saat mengisi formulir PMB online.
               </p>
             </div>
 
@@ -431,7 +447,7 @@ export function CekStatusClient() {
               <div>
                 <label
                   htmlFor="recChildName"
-                  className="block text-xs font-semibold text-slate-700 mb-1"
+                  className="block text-xs font-semibold text-ink mb-1"
                 >
                   Nama Lengkap Calon Murid <span className="text-rose-600">*</span>
                 </label>
@@ -442,7 +458,7 @@ export function CekStatusClient() {
                   value={recChildName}
                   onChange={(e) => setRecChildName(e.target.value)}
                   placeholder="Contoh: Muhammad Rafa Pratama"
-                  className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy"
+                  className="w-full rounded-xl border border-line px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand"
                 />
               </div>
 
@@ -450,7 +466,7 @@ export function CekStatusClient() {
                 <div>
                   <label
                     htmlFor="recBirthDate"
-                    className="block text-xs font-semibold text-slate-700 mb-1"
+                    className="block text-xs font-semibold text-ink mb-1"
                   >
                     Tanggal Lahir Calon Murid <span className="text-rose-600">*</span>
                   </label>
@@ -460,13 +476,13 @@ export function CekStatusClient() {
                     required
                     value={recBirthDate}
                     onChange={(e) => setRecBirthDate(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy"
+                    className="w-full rounded-xl border border-line px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="recWhatsapp"
-                    className="block text-xs font-semibold text-slate-700 mb-1"
+                    className="block text-xs font-semibold text-ink mb-1"
                   >
                     Nomor WhatsApp Orang Tua <span className="text-rose-600">*</span>
                   </label>
@@ -477,7 +493,7 @@ export function CekStatusClient() {
                     value={recWhatsapp}
                     onChange={(e) => setRecWhatsapp(e.target.value)}
                     placeholder="Contoh: 081234567890"
-                    className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy"
+                    className="w-full rounded-xl border border-line px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand"
                   />
                 </div>
               </div>
@@ -485,7 +501,7 @@ export function CekStatusClient() {
               <button
                 type="submit"
                 disabled={recLoading}
-                className="w-full bg-navy hover:bg-navy-dark disabled:opacity-60 text-white text-sm font-semibold py-2.5 px-5 rounded-lg transition-colors"
+                className="w-full bg-brand hover:bg-brand-dark disabled:opacity-60 text-white text-sm font-bold py-2.5 px-5 rounded-full transition-colors"
               >
                 {recLoading ? "Mencocokkan Data..." : "Cari Nomor Pendaftaran"}
               </button>
@@ -494,7 +510,7 @@ export function CekStatusClient() {
             {recError && (
               <div
                 role="alert"
-                className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800 space-y-2"
+                className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800 space-y-2"
               >
                 <div className="flex items-start gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
@@ -529,19 +545,20 @@ export function CekStatusClient() {
                   return (
                     <div
                       key={item.registrationNo}
-                      className="rounded-xl border-2 border-gold bg-surface p-5 space-y-4"
+                      className="rounded-2xl border-2 border-accent bg-canvas p-5 space-y-4"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">
                             Nomor Pendaftaran Anda
                           </p>
-                          <p className="text-2xl font-mono font-bold text-navy tracking-wider mt-0.5 select-all">
+                          <p className="text-2xl font-mono font-bold text-brand tracking-wider mt-0.5 select-all">
                             {item.registrationNo}
                           </p>
-                          <p className="text-xs text-slate-600 mt-1">
-                            <strong>{item.childFullName}</strong> • {item.targetGroup} (TA{" "}
-                            {item.academicYear}) • Daftar {formatTanggalIndonesia(item.createdAt)}
+                          <p className="text-xs text-ink-muted mt-1">
+                            <strong className="text-ink">{item.childFullName}</strong> •{" "}
+                            {item.targetGroup} (TA {item.academicYear}) • Daftar{" "}
+                            {formatTanggalIndonesia(item.createdAt)}
                           </p>
                         </div>
                         <span
@@ -551,11 +568,11 @@ export function CekStatusClient() {
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-200">
+                      <div className="flex flex-wrap gap-2 pt-2 border-t border-line">
                         <button
                           type="button"
                           onClick={() => openRecoveredInStatus(item.registrationNo)}
-                          className="inline-flex items-center gap-1.5 bg-navy hover:bg-navy-dark text-white text-xs font-semibold px-4 py-2 rounded transition-colors"
+                          className="inline-flex items-center gap-1.5 bg-brand hover:bg-brand-dark text-white text-xs font-semibold px-4 py-2 rounded-full transition-colors"
                         >
                           Lihat Detail Status
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -563,7 +580,7 @@ export function CekStatusClient() {
                         <button
                           type="button"
                           onClick={() => handleCopyRecovered(item.registrationNo)}
-                          className="inline-flex items-center gap-1.5 border border-slate-300 bg-white hover:border-navy text-navy text-xs font-semibold px-3.5 py-2 rounded transition-colors"
+                          className="inline-flex items-center gap-1.5 border border-line bg-white hover:border-brand text-brand text-xs font-semibold px-3.5 py-2 rounded-full transition-colors"
                         >
                           {isCopied ? (
                             <>
@@ -587,11 +604,11 @@ export function CekStatusClient() {
         )}
       </div>
 
-      <div className="flex items-center justify-between text-xs text-slate-600">
-        <Link href="/pmb" className="font-semibold text-navy hover:underline">
+      <div className="flex items-center justify-between text-xs text-ink-muted">
+        <Link href="/pmb" className="font-semibold text-brand hover:underline">
           ← Kembali ke Formulir PMB
         </Link>
-        <Link href="/" className="hover:text-navy">
+        <Link href="/" className="hover:text-brand">
           Ke Beranda Sekolah
         </Link>
       </div>
