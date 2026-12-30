@@ -26,13 +26,13 @@ export function GallerySection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-accent-text mb-1.5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-text mb-1.5">
               Dokumentasi
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink">
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-brand">
               Galeri Kegiatan Sekolah
             </h2>
-            <div className="w-14 h-1 rounded-full bg-accent mt-3" />
+            <div className="w-12 h-[2px] bg-accent mt-3" />
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -46,7 +46,7 @@ export function GallerySection() {
                   className={`text-xs font-semibold px-4 py-2 rounded-full border transition-colors ${
                     isActive
                       ? "bg-brand text-white border-brand shadow-sm"
-                      : "bg-canvas text-ink-muted border-line hover:border-brand hover:text-ink"
+                      : "bg-canvas text-ink-muted border-line hover:border-brand hover:text-brand"
                   }`}
                 >
                   {filter.label}
@@ -56,7 +56,7 @@ export function GallerySection() {
           </div>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {visibleItems.map((item) => (
             <button
               key={`${item.category}-${item.title}`}
@@ -68,23 +68,23 @@ export function GallerySection() {
                   description: item.description,
                 })
               }
-              className="text-left rounded-2xl border border-line bg-canvas p-2.5 hover:border-brand transition-all group flex flex-col"
+              className="text-left group flex flex-col focus:outline-none"
             >
-              <div className="relative h-44 rounded-xl bg-surface overflow-hidden">
+              <div className="relative aspect-[4/3] w-full rounded-xl bg-surface overflow-hidden border border-line group-hover:border-brand transition-colors">
                 <img
                   src={item.image}
                   alt={item.title}
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                 />
-                <span className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/95 text-brand flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+                <span className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-canvas/95 text-brand flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
               </div>
-              <div className="p-2.5 pt-3">
-                <h3 className="font-display text-sm font-bold text-ink line-clamp-1">
+              <div className="pt-2.5 px-0.5">
+                <h3 className="font-serif text-base font-semibold text-brand line-clamp-1">
                   {item.title}
                 </h3>
-                <p className="text-xs text-ink-muted mt-1 line-clamp-2 leading-relaxed">
+                <p className="text-xs text-ink-muted mt-0.5 line-clamp-2 leading-relaxed">
                   {item.description}
                 </p>
               </div>

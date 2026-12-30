@@ -27,10 +27,10 @@ export default async function PmbPage() {
       <header className="no-print bg-brand text-white py-10 border-b-4 border-accent">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-accent">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-light">
               Penerimaan Murid Baru • Modul PMB Online
             </p>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold mt-1">
+            <h1 className="font-serif text-2xl sm:text-3xl font-semibold mt-1">
               Pendaftaran Calon Peserta Didik
             </h1>
             <p className="text-xs sm:text-sm text-white/80 mt-1">
@@ -40,14 +40,14 @@ export default async function PmbPage() {
           <div className="flex flex-wrap items-center gap-2 self-start">
             <Link
               href="/pmb/cek-status"
-              className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-bold px-4 py-2 rounded-full transition-colors"
+              className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors"
             >
               <Search className="w-3.5 h-3.5" />
               Cek Status
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold border border-white/30 hover:bg-white/10 text-white px-4 py-2 rounded-full transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold border border-white/30 hover:bg-white/10 text-white px-4 py-2 rounded-lg transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Beranda

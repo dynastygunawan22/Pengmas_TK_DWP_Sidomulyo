@@ -25,10 +25,12 @@ export default function LoginPage() {
                 <SchoolEmblem className="w-8 h-8" />
               </div>
               <div className="min-w-0 leading-tight">
-                <p className="font-display text-sm sm:text-base font-bold text-ink leading-snug">
+                <p className="font-serif text-base sm:text-lg font-bold text-brand leading-snug">
                   {SCHOOL_INFO.fullName}
                 </p>
-                <p className="text-xs text-ink-muted mt-0.5">Buduran, Sidoarjo • Est. 1978</p>
+                <p className="text-[11px] uppercase tracking-wider text-ink-muted mt-0.5">
+                  Buduran, Sidoarjo • Est. 1978
+                </p>
               </div>
             </Link>
             <Link

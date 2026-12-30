@@ -14,8 +14,8 @@ export function TopUtilityBar({
 }: TopUtilityBarProps) {
   return (
     <div className="no-print bg-brand-deep text-white/80 border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[38px] py-1.5 flex items-center justify-center md:justify-between gap-3 text-[11px] sm:text-xs">
-        <div className="hidden md:flex items-center gap-3 text-white/75 min-w-0">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[36px] py-1.5 flex items-center justify-center md:justify-between gap-3 text-[11px] sm:text-xs">
+        <div className="hidden md:flex items-center gap-3 text-white/70 min-w-0">
           <span className="shrink-0 font-medium text-white/90">NPSN {SCHOOL_INFO.npsn}</span>
           <span className="text-white/25">•</span>
           <span className="truncate">{SCHOOL_INFO.shortLocation}</span>
@@ -28,7 +28,7 @@ export function TopUtilityBar({
             href="/"
             className={
               active === "public"
-                ? "text-accent font-semibold"
+                ? "text-accent-light font-semibold"
                 : "text-white/75 hover:text-white transition-colors"
             }
           >
@@ -39,7 +39,7 @@ export function TopUtilityBar({
             href="/pmb"
             className={
               active === "pmb"
-                ? "text-accent font-semibold"
+                ? "text-accent-light font-semibold"
                 : "text-white/75 hover:text-white transition-colors"
             }
           >
@@ -50,7 +50,7 @@ export function TopUtilityBar({
             href={portalHref}
             className={
               active === "portal"
-                ? "text-accent font-semibold"
+                ? "text-accent-light font-semibold"
                 : "text-white/75 hover:text-white transition-colors"
             }
           >

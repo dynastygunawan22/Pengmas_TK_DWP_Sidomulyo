@@ -534,14 +534,14 @@ export function AdminDashboardClient({
       </div>
 
       {/* Navigation Tabs */}
-      <div className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-surface border border-line">
+      <div className="flex flex-wrap gap-2 md:inline-flex md:gap-1.5 md:p-1.5 md:rounded-2xl md:bg-surface md:border md:border-line">
         <button
           type="button"
           onClick={() => setActiveTab("pmb")}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm transition-all ${
+          className={`inline-flex items-center gap-2 px-3.5 md:px-4 py-2 rounded-full md:rounded-xl border md:border-0 text-xs sm:text-sm transition-all ${
             activeTab === "pmb"
-              ? "bg-brand text-white font-semibold shadow-sm"
-              : "text-ink-muted hover:text-ink hover:bg-white/70 font-medium"
+              ? "bg-brand border-brand text-white font-semibold shadow-sm"
+              : "bg-white border-line text-ink-muted hover:text-ink hover:border-brand/50 md:bg-transparent md:hover:bg-white/70 font-medium"
           }`}
         >
           <ClipboardCheck className="w-4 h-4" />
@@ -550,10 +550,10 @@ export function AdminDashboardClient({
         <button
           type="button"
           onClick={() => setActiveTab("students")}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm transition-all ${
+          className={`inline-flex items-center gap-2 px-3.5 md:px-4 py-2 rounded-full md:rounded-xl border md:border-0 text-xs sm:text-sm transition-all ${
             activeTab === "students"
-              ? "bg-brand text-white font-semibold shadow-sm"
-              : "text-ink-muted hover:text-ink hover:bg-white/70 font-medium"
+              ? "bg-brand border-brand text-white font-semibold shadow-sm"
+              : "bg-white border-line text-ink-muted hover:text-ink hover:border-brand/50 md:bg-transparent md:hover:bg-white/70 font-medium"
           }`}
         >
           <Users className="w-4 h-4" />
@@ -562,10 +562,10 @@ export function AdminDashboardClient({
         <button
           type="button"
           onClick={() => setActiveTab("teachers")}
-          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm transition-all ${
+          className={`inline-flex items-center gap-2 px-3.5 md:px-4 py-2 rounded-full md:rounded-xl border md:border-0 text-xs sm:text-sm transition-all ${
             activeTab === "teachers"
-              ? "bg-brand text-white font-semibold shadow-sm"
-              : "text-ink-muted hover:text-ink hover:bg-white/70 font-medium"
+              ? "bg-brand border-brand text-white font-semibold shadow-sm"
+              : "bg-white border-line text-ink-muted hover:text-ink hover:border-brand/50 md:bg-transparent md:hover:bg-white/70 font-medium"
           }`}
         >
           <UserCog className="w-4 h-4" />
@@ -946,8 +946,10 @@ export function AdminDashboardClient({
           >
             <div className="bg-brand text-white px-6 py-4 rounded-t-3xl flex items-center justify-between">
               <div>
-                <p className="text-xs text-accent font-semibold uppercase">Verifikasi Berkas PMB</p>
-                <h3 className="font-display text-base font-bold">
+                <p className="text-xs text-accent-light font-semibold uppercase tracking-wider">
+                  Verifikasi Berkas PMB
+                </p>
+                <h3 className="font-serif text-lg font-semibold">
                   {selectedPmb.registrationNo} — {selectedPmb.childFullName}
                 </h3>
               </div>

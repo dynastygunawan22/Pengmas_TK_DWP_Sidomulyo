@@ -191,7 +191,7 @@ export function PmbFormClient() {
                   <p className="text-[11px] font-semibold uppercase tracking-widest text-white/75">
                     Nomor Pendaftaran Resmi Anda
                   </p>
-                  <p className="text-3xl sm:text-4xl font-mono font-bold text-accent tracking-wider mt-1 select-all">
+                  <p className="text-3xl sm:text-4xl font-mono font-bold text-accent-light tracking-wider mt-1 select-all">
                     {submitted.registrationNo}
                   </p>
                 </div>
@@ -241,7 +241,7 @@ export function PmbFormClient() {
                 </div>
                 <div>
                   <p className="text-white/70">Status Saat Ini</p>
-                  <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-accent/20 border border-accent/40 text-accent font-semibold">
+                  <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-accent-light/15 border border-accent-light/40 text-accent-light font-semibold">
                     Menunggu Verifikasi Admin
                   </span>
                 </div>

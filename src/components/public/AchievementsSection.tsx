@@ -9,26 +9,23 @@ export function AchievementsSection() {
   const [lightbox, setLightbox] = useState<LightboxData | null>(null);
 
   return (
-    <section id="prestasi" className="scroll-mt-20 py-14 lg:py-16 bg-white border-b border-line">
+    <section id="prestasi" className="scroll-mt-20 py-14 lg:py-18 bg-white border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-accent-text mb-1.5">
-              Prestasi Sekolah
-            </p>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink">
-              Capaian &amp; Penghargaan Peserta Didik
-            </h2>
-            <div className="w-14 h-1 rounded-full bg-accent mt-3" />
-          </div>
-          <p className="text-sm text-ink-muted max-w-md leading-relaxed">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-text mb-2">
+            Prestasi Sekolah
+          </p>
+          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-brand leading-tight">
+            Capaian &amp; Penghargaan Peserta Didik
+          </h2>
+          <p className="font-serif italic text-base sm:text-lg text-ink-muted mt-2 leading-relaxed">
             Pembinaan keberanian, kreativitas, dan hafalan Al-Qur&apos;an mendorong siswa
             berprestasi di tingkat kecamatan hingga kabupaten.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-5 items-stretch">
-          {/* Featured Achievement — Bounded Portrait Frame, Tight Fit */}
+        <div className="grid lg:grid-cols-12 gap-6 items-stretch">
+          {/* Featured Achievement */}
           <article
             onClick={() =>
               setLightbox({
@@ -37,9 +34,9 @@ export function AchievementsSection() {
                 description: FEATURED_ACHIEVEMENT.description,
               })
             }
-            className="group lg:col-span-6 rounded-3xl border border-line bg-surface p-3 sm:p-4 flex flex-col sm:flex-row gap-4 sm:gap-5 cursor-pointer hover:border-brand transition-all"
+            className="group lg:col-span-6 rounded-2xl border border-line bg-canvas p-3 sm:p-4 flex flex-col sm:flex-row gap-5 cursor-pointer hover:border-brand transition-colors"
           >
-            <div className="sm:w-52 lg:w-56 h-60 sm:h-72 shrink-0 rounded-2xl overflow-hidden bg-white">
+            <div className="sm:w-52 lg:w-56 h-60 sm:h-72 shrink-0 rounded-xl overflow-hidden bg-surface">
               <img
                 src={FEATURED_ACHIEVEMENT.image}
                 alt={FEATURED_ACHIEVEMENT.title}
@@ -49,18 +46,18 @@ export function AchievementsSection() {
             <div className="py-1.5 pr-1 flex-1 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white bg-brand px-3 py-1 rounded-full">
-                    <Trophy className="w-3 h-3 text-accent" />
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-white bg-brand px-3 py-1 rounded-full">
+                    <Trophy className="w-3 h-3 text-accent-light" />
                     {FEATURED_ACHIEVEMENT.level}
                   </span>
                   <span className="w-8 h-8 rounded-full bg-white border border-line flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-white group-hover:border-brand transition-colors shrink-0">
                     <ArrowUpRight className="w-4 h-4" />
                   </span>
                 </div>
-                <h3 className="font-display text-lg font-bold text-ink leading-snug">
+                <h3 className="font-serif text-xl sm:text-2xl font-semibold text-brand leading-snug">
                   {FEATURED_ACHIEVEMENT.title}
                 </h3>
-                <p className="text-sm text-ink-muted mt-2 leading-relaxed">
+                <p className="text-sm text-ink-muted mt-2.5 leading-relaxed">
                   {FEATURED_ACHIEVEMENT.description}
                 </p>
               </div>
@@ -70,8 +67,8 @@ export function AchievementsSection() {
             </div>
           </article>
 
-          {/* 3 Compact Horizontal Achievement Rows — Exact Balanced Height */}
-          <div className="lg:col-span-6 flex flex-col justify-between gap-3.5">
+          {/* 3 Compact Hairline-Divided Achievement Rows */}
+          <div className="lg:col-span-6 rounded-2xl border border-line bg-canvas divide-y divide-line flex flex-col justify-between overflow-hidden">
             {OTHER_ACHIEVEMENTS.map((item) => (
               <article
                 key={item.title}
@@ -82,9 +79,9 @@ export function AchievementsSection() {
                     description: item.description,
                   })
                 }
-                className="group flex-1 rounded-2xl border border-line bg-canvas p-2.5 sm:p-3 flex items-center gap-3.5 sm:gap-4 cursor-pointer hover:border-brand hover:bg-white transition-all"
+                className="group flex-1 p-3.5 sm:p-4 flex items-center gap-4 cursor-pointer hover:bg-white transition-colors"
               >
-                <div className="w-24 sm:w-28 h-20 rounded-xl overflow-hidden bg-surface shrink-0">
+                <div className="w-24 sm:w-28 h-20 rounded-xl overflow-hidden bg-surface shrink-0 border border-line/60">
                   <img
                     src={item.image}
                     alt={item.title}
@@ -99,7 +96,7 @@ export function AchievementsSection() {
                     </span>
                     <span className="text-[11px] text-ink-subtle truncate">{item.organizer}</span>
                   </div>
-                  <h3 className="font-display text-sm sm:text-[15px] font-bold text-ink mt-1 truncate">
+                  <h3 className="font-serif text-base sm:text-lg font-semibold text-brand mt-1 truncate">
                     {item.title}
                   </h3>
                   <p className="text-xs text-ink-muted mt-0.5 line-clamp-1">{item.description}</p>

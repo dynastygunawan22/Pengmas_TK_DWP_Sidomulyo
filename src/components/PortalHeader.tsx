@@ -30,10 +30,10 @@ export function PortalHeader({ session, activeArea }: PortalHeaderProps) {
     <header className="no-print bg-brand text-white py-7 border-b-4 border-accent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-light">
             Area Internal Terbatas • {session.role === "ADMIN" ? "Admin Sekolah" : "Portal Pendidik"}
           </p>
-          <h1 className="font-display text-xl sm:text-2xl font-bold mt-1">
+          <h1 className="font-serif text-2xl sm:text-3xl font-semibold mt-1">
             {activeArea === "admin"
               ? "Dashboard Administrasi PMB, Data Murid & Akun Guru"
               : "Penilaian Perkembangan Anak & Cetak Rapor PAUD"}
@@ -52,8 +52,8 @@ export function PortalHeader({ session, activeArea }: PortalHeaderProps) {
                 href="/admin"
                 className={
                   activeArea === "admin"
-                    ? "inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-bold px-4 py-2 rounded-full transition-colors"
-                    : "inline-flex items-center gap-1.5 border border-white/30 text-white hover:bg-white/10 text-xs font-semibold px-4 py-2 rounded-full transition-colors"
+                    ? "inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors"
+                    : "inline-flex items-center gap-1.5 border border-white/30 text-white hover:bg-white/10 text-xs font-semibold px-4 py-2 rounded-lg transition-colors"
                 }
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
@@ -63,8 +63,8 @@ export function PortalHeader({ session, activeArea }: PortalHeaderProps) {
                 href="/guru"
                 className={
                   activeArea === "guru"
-                    ? "inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-bold px-4 py-2 rounded-full transition-colors"
-                    : "inline-flex items-center gap-1.5 border border-white/30 text-white hover:bg-white/10 text-xs font-semibold px-4 py-2 rounded-full transition-colors"
+                    ? "inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors"
+                    : "inline-flex items-center gap-1.5 border border-white/30 text-white hover:bg-white/10 text-xs font-semibold px-4 py-2 rounded-lg transition-colors"
                 }
               >
                 <BookOpenCheck className="w-3.5 h-3.5" />
@@ -76,7 +76,7 @@ export function PortalHeader({ session, activeArea }: PortalHeaderProps) {
             type="button"
             onClick={handleLogout}
             disabled={loggingOut}
-            className="inline-flex items-center gap-1.5 border border-white/25 hover:bg-white/10 text-white/85 hover:text-white text-xs font-medium px-3.5 py-2 rounded-full transition-colors"
+            className="inline-flex items-center gap-1.5 border border-white/25 hover:bg-white/10 text-white/85 hover:text-white text-xs font-medium px-3.5 py-2 rounded-lg transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" />
             {loggingOut ? "Keluar..." : "Keluar"}
