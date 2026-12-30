@@ -222,7 +222,7 @@ export function CekStatusClient() {
           >
             <h2 className="font-display text-lg font-bold text-ink">Lacak Status Pendaftaran</h2>
             <p className="text-xs text-ink-muted mt-1 mb-4">
-              Masukkan nomor pendaftaran yang diperoleh setelah mengisi formulir PMB online (contoh
+              Masukkan nomor pendaftaran yang diperoleh setelah mengisi formulir PPDB online (contoh
               data:{" "}
               <button
                 type="button"
@@ -439,7 +439,7 @@ export function CekStatusClient() {
               <p className="text-xs text-ink-muted mt-1 leading-relaxed">
                 Demi menjaga privasi data calon peserta didik, masukkan{" "}
                 <strong className="text-ink">3 data verifikasi</strong> berikut sama persis seperti
-                saat mengisi formulir PMB online.
+                saat mengisi formulir PPDB online.
               </p>
             </div>
 
@@ -606,7 +606,7 @@ export function CekStatusClient() {
 
       <div className="flex items-center justify-between text-xs text-ink-muted">
         <Link href="/pmb" className="font-semibold text-brand hover:underline">
-          ← Kembali ke Formulir PMB
+          ← Kembali ke Formulir PPDB
         </Link>
         <Link href="/" className="hover:text-brand">
           Ke Beranda Sekolah

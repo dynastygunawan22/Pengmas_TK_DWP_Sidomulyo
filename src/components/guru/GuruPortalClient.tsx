@@ -582,7 +582,7 @@ export function GuruPortalClient({
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-bold px-4 py-2.5 rounded-full transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 bg-accent hover:bg-accent-hover text-accent-ink text-xs font-bold px-4 py-2.5 rounded-full transition-colors"
                 >
                   <Printer className="w-4 h-4" />
                   Cetak / Simpan PDF

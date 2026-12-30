@@ -49,16 +49,14 @@ export function LightboxModal({
             type="button"
             onClick={onClose}
             aria-label="Tutup pratinjau foto"
-            className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-canvas/95 hover:bg-white text-ink flex items-center justify-center shadow-md transition-transform hover:scale-105"
+            className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-canvas/95 hover:bg-white text-brand flex items-center justify-center shadow-md transition-transform hover:scale-105"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
-        <div className="p-5 sm:p-6 bg-white">
-          <h3 className="font-serif text-lg sm:text-xl font-semibold text-brand">{item.title}</h3>
-          <p className="text-xs sm:text-sm text-ink-muted mt-1.5 leading-relaxed">
-            {item.description}
-          </p>
+        <div className="p-5 sm:p-6 bg-canvas">
+          <h3 className="text-lg sm:text-xl font-bold text-brand">{item.title}</h3>
+          <p className="text-[15px] text-ink-body mt-1.5 leading-[1.65]">{item.description}</p>
         </div>
       </div>
     </div>

@@ -30,15 +30,15 @@ export function PortalHeader({ session, activeArea }: PortalHeaderProps) {
     <header className="no-print bg-brand text-white py-7 border-b-4 border-accent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-light">
+          <p className="text-xs font-semibold tracking-wide text-accent">
             Area Internal Terbatas • {session.role === "ADMIN" ? "Admin Sekolah" : "Portal Pendidik"}
           </p>
-          <h1 className="font-serif text-2xl sm:text-3xl font-semibold mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold mt-1">
             {activeArea === "admin"
-              ? "Dashboard Administrasi PMB, Data Murid & Akun Guru"
+              ? "Dashboard Administrasi PPDB, Data Murid & Akun Guru"
               : "Penilaian Perkembangan Anak & Cetak Rapor PAUD"}
           </h1>
-          <p className="text-xs text-white/80 mt-1">
+          <p className="text-sm text-white/80 mt-1">
             Masuk sebagai <strong className="text-white">{session.name}</strong>
             {session.jabatan ? ` — ${session.jabatan}` : ""}
             {session.rombel ? ` (${session.rombel})` : ""}
@@ -52,22 +52,22 @@ export function PortalHeader({ session, activeArea }: PortalHeaderProps) {
                 href="/admin"
                 className={
                   activeArea === "admin"
-                    ? "inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors"
-                    : "inline-flex items-center gap-1.5 border border-white/30 text-white hover:bg-white/10 text-xs font-semibold px-4 py-2 rounded-lg transition-colors"
+                    ? "inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-accent-ink text-sm font-bold px-4 py-2.5 min-h-[42px] rounded-xl transition-colors"
+                    : "inline-flex items-center gap-1.5 border border-white/30 text-white hover:bg-white/10 text-sm font-semibold px-4 py-2.5 min-h-[42px] rounded-xl transition-colors"
                 }
               >
-                <ShieldCheck className="w-3.5 h-3.5" />
+                <ShieldCheck className="w-4 h-4" />
                 Dashboard Admin
               </Link>
               <Link
                 href="/guru"
                 className={
                   activeArea === "guru"
-                    ? "inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors"
-                    : "inline-flex items-center gap-1.5 border border-white/30 text-white hover:bg-white/10 text-xs font-semibold px-4 py-2 rounded-lg transition-colors"
+                    ? "inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-accent-ink text-sm font-bold px-4 py-2.5 min-h-[42px] rounded-xl transition-colors"
+                    : "inline-flex items-center gap-1.5 border border-white/30 text-white hover:bg-white/10 text-sm font-semibold px-4 py-2.5 min-h-[42px] rounded-xl transition-colors"
                 }
               >
-                <BookOpenCheck className="w-3.5 h-3.5" />
+                <BookOpenCheck className="w-4 h-4" />
                 Halaman Rapor Guru
               </Link>
             </>
@@ -76,9 +76,9 @@ export function PortalHeader({ session, activeArea }: PortalHeaderProps) {
             type="button"
             onClick={handleLogout}
             disabled={loggingOut}
-            className="inline-flex items-center gap-1.5 border border-white/25 hover:bg-white/10 text-white/85 hover:text-white text-xs font-medium px-3.5 py-2 rounded-lg transition-colors"
+            className="inline-flex items-center gap-1.5 border border-white/30 hover:bg-white/10 text-white text-sm font-semibold px-4 py-2.5 min-h-[42px] rounded-xl transition-colors"
           >
-            <LogOut className="w-3.5 h-3.5" />
+            <LogOut className="w-4 h-4" />
             {loggingOut ? "Keluar..." : "Keluar"}
           </button>
         </div>

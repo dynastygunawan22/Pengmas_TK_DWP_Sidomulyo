@@ -159,7 +159,7 @@ export function PmbFormClient() {
                   Pendaftaran Berhasil Tercatat
                 </p>
                 <h2 className="font-display text-xl font-bold text-ink mt-0.5">
-                  Bukti Pencatatan Pendaftaran PMB
+                  Bukti Pencatatan Pendaftaran PPDB
                 </h2>
               </div>
             </div>
@@ -169,7 +169,7 @@ export function PmbFormClient() {
               role="alert"
               className="rounded-2xl border-2 border-accent bg-accent-soft p-4 sm:p-5 flex items-start gap-3.5"
             >
-              <div className="w-9 h-9 rounded-xl bg-accent text-white flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-9 h-9 rounded-xl bg-accent text-accent-ink flex items-center justify-center shrink-0 mt-0.5">
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div className="space-y-1 text-xs sm:text-sm text-amber-950">
@@ -191,7 +191,7 @@ export function PmbFormClient() {
                   <p className="text-[11px] font-semibold uppercase tracking-widest text-white/75">
                     Nomor Pendaftaran Resmi Anda
                   </p>
-                  <p className="text-3xl sm:text-4xl font-mono font-bold text-accent-light tracking-wider mt-1 select-all">
+                  <p className="text-3xl sm:text-4xl font-mono font-bold text-accent tracking-wider mt-1 select-all">
                     {submitted.registrationNo}
                   </p>
                 </div>
@@ -202,7 +202,7 @@ export function PmbFormClient() {
                     className={`inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2.5 rounded-full transition-colors ${
                       copied
                         ? "bg-emerald-600 text-white"
-                        : "bg-accent hover:bg-accent-hover text-white"
+                        : "bg-accent hover:bg-accent-hover text-accent-ink"
                     }`}
                   >
                     {copied ? (
@@ -241,7 +241,7 @@ export function PmbFormClient() {
                 </div>
                 <div>
                   <p className="text-white/70">Status Saat Ini</p>
-                  <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-accent-light/15 border border-accent-light/40 text-accent-light font-semibold">
+                  <span className="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-accent/20 border border-accent/40 text-accent font-semibold">
                     Menunggu Verifikasi Admin
                   </span>
                 </div>
@@ -554,7 +554,7 @@ export function PmbFormClient() {
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-bold uppercase px-4 py-2 rounded-full transition-colors"
+              className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-accent-ink text-xs font-bold uppercase px-4 py-2 rounded-full transition-colors"
             >
               <Search className="w-3.5 h-3.5" />
               Cek
@@ -575,10 +575,10 @@ export function PmbFormClient() {
         </div>
 
         <div className="bg-white rounded-3xl border border-line p-6 text-xs text-ink-muted space-y-3">
-          <h3 className="font-display text-sm font-bold text-ink">Alur Layanan PMB</h3>
+          <h3 className="font-display text-sm font-bold text-ink">Alur Layanan PPDB</h3>
           <ol className="space-y-2 list-decimal list-inside leading-relaxed">
             <li>
-              Orang tua mengisi formulir PMB online dan <strong className="text-ink">mencatat nomor pendaftaran</strong>.
+              Orang tua mengisi formulir PPDB online dan <strong className="text-ink">mencatat nomor pendaftaran</strong>.
             </li>
             <li>
               Menyerahkan berkas fisik saat kunjungan verifikasi ke kantor TK: fotokopi{" "}

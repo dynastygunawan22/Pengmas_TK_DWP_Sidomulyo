@@ -2,14 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-main: #FFFFFF;
+  --bg-alt: #F4F7FB;
+  --brand: #1E3A5F;
+  --brand-dark: #162C49;
+  --brand-deep: #102238;
+  --brand-soft: #2A4D7A;
+  --brand-tint: #EAF0F8;
+  --accent: #F5B301;
+  --accent-hover: #DDA100;
+  --accent-text: #9A6B00;
+  --accent-soft: #FEF6DB;
+  --accent-ink: #1E293B;
+  --text-body: #334155;
+  --text-muted: #475569;
+  --text-subtle: #64748B;
+  --border-line: #E2E8F0;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #FAF7F0;
-    color: #1B2621;
+    background-color: var(--bg-main);
+    color: var(--text-body);
+    font-size: 15px;
+    line-height: 1.65;
   }
 }
 

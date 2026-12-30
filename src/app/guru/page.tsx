@@ -39,7 +39,7 @@ export default async function GuruPage() {
   }));
 
   return (
-    <div className="min-h-screen flex flex-col bg-canvas">
+    <div className="min-h-screen flex flex-col bg-surface">
       <TopUtilityBar
         active="portal"
         portalHref={session.role === "ADMIN" ? "/admin" : "/guru"}

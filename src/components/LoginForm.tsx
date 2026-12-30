@@ -57,13 +57,13 @@ export function LoginForm() {
   return (
     <div className="bg-white rounded-2xl border border-line shadow-sm p-6 sm:p-8">
       <div className="mb-6">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-text">
+        <p className="text-xs font-semibold tracking-wide text-accent-text">
           Area Internal Terbatas
         </p>
-        <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-brand mt-1">
+        <h1 className="text-2xl sm:text-3xl font-bold text-brand mt-1">
           Masuk Portal Sekolah
         </h1>
-        <p className="text-xs text-ink-muted mt-1.5 leading-relaxed">
+        <p className="text-sm text-ink-muted mt-1.5 leading-relaxed">
           Khusus Admin dan Tenaga Pendidik TK Dharma Wanita Persatuan Sidomulyo.
         </p>
       </div>

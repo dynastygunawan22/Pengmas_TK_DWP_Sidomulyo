@@ -53,7 +53,7 @@ const HERO_STRIP_PHOTOS = [
   {
     image: "/images/sambut-pagi.jpg",
     alt: "Penyambutan pagi siswa TK Dharma Wanita Persatuan Sidomulyo",
-    caption: "PENYAMBUTAN PAGI",
+    caption: "Penyambutan Pagi",
     slideIndex: null,
   },
 ] as const;
@@ -126,23 +126,23 @@ export function HeroCarousel({ portalHref }: HeroCarouselProps) {
 
   return (
     <>
-      {/* Editorial Sticky Header with Thin Hairline Rule */}
-      <header className="sticky top-0 z-30 bg-canvas/95 backdrop-blur-md">
+      {/* Clean Sticky Header */}
+      <header className="sticky top-0 z-30 bg-canvas/95 backdrop-blur-md border-b border-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="py-3.5 sm:py-0 sm:min-h-[82px] flex items-center justify-between gap-4 border-b border-line">
+          <div className="py-3 sm:py-0 sm:min-h-[80px] flex items-center justify-between gap-4">
             <Link
               href="#beranda"
               onClick={() => setActiveSection("beranda")}
               className="flex items-center gap-3 min-w-0 flex-1 lg:flex-initial"
             >
-              <div className="w-10 h-10 shrink-0 rounded-xl bg-white border border-line p-1 flex items-center justify-center shadow-sm">
+              <div className="w-10 h-10 shrink-0 rounded-xl bg-surface border border-line p-1 flex items-center justify-center">
                 <SchoolEmblem className="w-7 h-7" />
               </div>
               <div className="min-w-0 leading-tight">
-                <p className="font-serif text-base sm:text-lg xl:text-xl font-bold tracking-wide text-brand leading-snug truncate">
+                <p className="text-[15px] sm:text-base xl:text-lg font-bold text-brand leading-snug truncate">
                   {SCHOOL_INFO.fullName}
                 </p>
-                <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-ink-subtle mt-0.5 truncate">
+                <p className="text-xs font-medium text-ink-muted mt-0.5 truncate">
                   Buduran, Sidoarjo • Est. {SCHOOL_INFO.foundedYear}
                 </p>
               </div>
@@ -150,7 +150,7 @@ export function HeroCarousel({ portalHref }: HeroCarouselProps) {
 
             <nav
               aria-label="Navigasi Utama"
-              className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] shrink-0"
+              className="hidden lg:flex items-center gap-5 xl:gap-7 text-[15px] font-medium shrink-0"
             >
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
@@ -160,9 +160,9 @@ export function HeroCarousel({ portalHref }: HeroCarouselProps) {
                     href={`#${item.id}`}
                     onClick={() => setActiveSection(item.id)}
                     aria-current={isActive ? "location" : undefined}
-                    className={`py-1.5 border-b-2 transition-colors whitespace-nowrap ${
+                    className={`py-2 border-b-2 transition-colors whitespace-nowrap ${
                       isActive
-                        ? "border-accent text-brand font-semibold"
+                        ? "border-brand text-brand font-semibold"
                         : "border-transparent text-ink-muted hover:text-brand"
                     }`}
                   >
@@ -172,28 +172,28 @@ export function HeroCarousel({ portalHref }: HeroCarouselProps) {
               })}
             </nav>
 
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-2.5 shrink-0">
               <Link
                 href="/pmb/cek-status"
-                className="hidden xl:inline-flex items-center text-xs font-medium text-ink-muted hover:text-brand transition-colors whitespace-nowrap"
+                className="hidden xl:inline-flex items-center text-sm font-semibold text-brand hover:text-brand-dark px-3.5 py-2 transition-colors whitespace-nowrap"
               >
                 Cek Status
               </Link>
               <Link
                 href="/pmb"
-                className="hidden sm:inline-flex items-center gap-1.5 border border-accent text-accent-text hover:bg-brand hover:border-brand hover:text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors whitespace-nowrap"
+                className="hidden sm:inline-flex items-center justify-center bg-accent hover:bg-accent-hover text-accent-ink text-[14px] font-bold px-5 py-2.5 min-h-[42px] rounded-xl shadow-sm transition-colors whitespace-nowrap"
               >
-                Daftar PMB
+                Daftar PPDB
               </Link>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
                 aria-label={mobileMenuOpen ? "Tutup Menu" : "Buka Menu"}
                 aria-expanded={mobileMenuOpen}
-                className={`lg:hidden p-2 rounded-xl border transition-colors shrink-0 ${
+                className={`lg:hidden p-2.5 rounded-xl border transition-colors shrink-0 ${
                   mobileMenuOpen
                     ? "bg-brand text-white border-brand"
-                    : "bg-white text-brand border-line hover:border-brand"
+                    : "bg-canvas text-brand border-line hover:border-brand"
                 }`}
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -205,7 +205,7 @@ export function HeroCarousel({ portalHref }: HeroCarouselProps) {
         {/* Floating Rounded Mobile Dropdown */}
         {mobileMenuOpen && (
           <div className="lg:hidden absolute left-0 right-0 top-full px-3 pt-2 z-40">
-            <div className="rounded-2xl bg-white border border-line p-3.5 space-y-1 text-xs font-semibold text-ink shadow-2xl ring-1 ring-black/5">
+            <div className="rounded-2xl bg-canvas border border-line p-3.5 space-y-1 text-[15px] font-semibold text-ink-body shadow-xl">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
@@ -219,7 +219,7 @@ export function HeroCarousel({ portalHref }: HeroCarouselProps) {
                     className={`block px-4 py-2.5 rounded-xl transition-colors ${
                       isActive
                         ? "bg-brand text-white font-semibold"
-                        : "text-ink-muted hover:bg-canvas hover:text-brand"
+                        : "text-ink-muted hover:bg-surface hover:text-brand"
                     }`}
                   >
                     {item.label === "Profil" ? "Profil Sekolah" : item.label}
@@ -230,14 +230,14 @@ export function HeroCarousel({ portalHref }: HeroCarouselProps) {
                 <Link
                   href="/pmb"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex-1 text-center bg-brand hover:bg-brand-dark text-white py-2.5 rounded-xl font-semibold"
+                  className="flex-1 text-center bg-accent hover:bg-accent-hover text-accent-ink py-3 px-4 rounded-xl text-[14px] font-bold"
                 >
-                  Daftar PMB
+                  Daftar PPDB
                 </Link>
                 <Link
                   href={portalHref}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex-1 text-center border border-line bg-canvas text-ink py-2.5 rounded-xl font-semibold"
+                  className="flex-1 text-center border border-line bg-surface text-brand py-3 px-4 rounded-xl text-[14px] font-semibold"
                 >
                   Portal Internal
                 </Link>
@@ -250,46 +250,46 @@ export function HeroCarousel({ portalHref }: HeroCarouselProps) {
       {/* Centered Editorial Hero + 4-Panel Horizontal Photo Strip */}
       <section id="beranda" className="relative bg-canvas pt-10 sm:pt-14 lg:pt-16 scroll-mt-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-accent-text">
+          <p className="text-sm font-semibold text-accent-text">
             {activeSlide.kicker} • Tahun Ajaran {SCHOOL_INFO.academicYear}
           </p>
 
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.45rem] font-semibold text-brand leading-[1.08] tracking-tight mt-3.5">
+          <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-brand leading-[1.15] tracking-tight mt-3">
             {activeSlide.title}
           </h1>
 
-          <div className="w-14 h-[2px] bg-accent mx-auto mt-4" />
+          <div className="w-16 h-1 rounded-full bg-accent mx-auto mt-4" />
 
-          <p className="font-serif italic text-lg sm:text-2xl text-ink-muted max-w-2xl mx-auto mt-4 leading-relaxed">
+          <p className="text-base sm:text-lg text-ink-body max-w-2xl mx-auto mt-4 leading-[1.65]">
             {activeSlide.subtitle}
           </p>
 
-          <p className="text-xs sm:text-[13px] text-ink-subtle mt-3 tracking-wide">
+          <p className="text-sm text-ink-muted mt-2.5">
             Layanan Usia Dini TK A (4–5 Tahun) &amp; TK B (5–6 Tahun) • Kurikulum Merdeka • NPSN{" "}
             {SCHOOL_INFO.npsn}
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
             <Link
               href="/pmb"
-              className="inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-lg shadow-sm transition-colors"
+              className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-accent-ink text-[15px] font-bold px-6 py-3 min-h-[46px] rounded-xl shadow-sm transition-colors"
             >
-              Daftar PMB Online
+              Daftar PPDB Online
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/pmb/cek-status"
-              className="inline-flex items-center border border-line bg-white hover:border-brand text-brand text-xs sm:text-sm font-semibold px-6 py-3 rounded-lg transition-colors"
+              className="inline-flex items-center justify-center border border-line bg-canvas hover:border-brand text-brand text-[15px] font-semibold px-6 py-3 min-h-[46px] rounded-xl transition-colors"
             >
               Cek Status Pendaftaran
             </Link>
           </div>
         </div>
 
-        {/* 4-Panel Architectural Photo Strip */}
+        {/* Clean 4-Panel Horizontal Photo Strip (No Extra Floating Badges/Cards) */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-12">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-2 rounded-2xl overflow-hidden border border-line bg-line p-1.5">
-            {HERO_STRIP_PHOTOS.map((panel, idx) => {
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
+            {HERO_STRIP_PHOTOS.map((panel) => {
               const isSelectedSlide = panel.slideIndex === currentSlide;
               if (panel.slideIndex !== null) {
                 const targetSlide = panel.slideIndex;
@@ -299,25 +299,19 @@ export function HeroCarousel({ portalHref }: HeroCarouselProps) {
                     type="button"
                     onClick={() => setCurrentSlide(targetSlide)}
                     aria-label={`Tampilkan sorotan ${panel.caption}`}
-                    className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-brand-deep text-left focus:outline-none"
+                    className={`group relative aspect-[4/3] overflow-hidden rounded-xl border text-left focus:outline-none transition-colors ${
+                      isSelectedSlide ? "border-brand ring-2 ring-brand/20" : "border-line"
+                    }`}
                   >
                     <img
                       src={panel.image}
                       alt={panel.alt}
-                      className={`w-full h-full object-cover transition-transform duration-500 ${
-                        isSelectedSlide ? "scale-[1.03]" : "group-hover:scale-[1.04]"
-                      }`}
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                     />
-                    <div
-                      className={`absolute inset-0 transition-colors ${
-                        isSelectedSlide
-                          ? "bg-gradient-to-t from-brand-deep/75 via-transparent to-transparent ring-2 ring-inset ring-accent/80"
-                          : "bg-brand-deep/15 group-hover:bg-brand-deep/5"
-                      }`}
-                    />
-                    <div className="absolute inset-x-0 bottom-0 p-3 flex items-center justify-between text-white">
-                      <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider drop-shadow-sm">
-                        0{idx + 1} • {panel.caption}
+                    <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brand-deep/85 via-brand-deep/35 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-3 sm:p-3.5">
+                      <span className="text-xs sm:text-sm font-semibold text-white">
+                        {panel.caption}
                       </span>
                     </div>
                   </button>
@@ -328,65 +322,64 @@ export function HeroCarousel({ portalHref }: HeroCarouselProps) {
                 <a
                   key={panel.caption}
                   href="#galeri"
-                  className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-brand-deep text-left"
+                  className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-line hover:border-brand text-left transition-colors"
                 >
                   <img
                     src={panel.image}
                     alt={panel.alt}
-                    className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-deep/70 via-transparent to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-3 flex items-center justify-between text-white">
-                    <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider drop-shadow-sm">
-                      04 • {panel.caption}
+                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brand-deep/85 via-brand-deep/35 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-3 sm:p-3.5">
+                    <span className="text-xs sm:text-sm font-semibold text-white">
+                      {panel.caption}
                     </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-accent-light opacity-85 group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </a>
               );
             })}
           </div>
 
-          {/* Editorial Sub-Bar Below Photo Strip */}
-          <div className="py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted">
+          {/* Sub-Bar Below Photo Strip */}
+          <div className="py-4 flex flex-wrap items-center justify-between gap-3 text-sm text-ink-muted">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={handlePrev}
                 aria-label="Sorotan sebelumnya"
-                className="w-7 h-7 rounded-full border border-line bg-white hover:border-brand text-brand flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full border border-line bg-canvas hover:border-brand text-brand flex items-center justify-center transition-colors"
               >
-                <ChevronLeft className="w-3.5 h-3.5" />
+                <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 type="button"
                 onClick={handleNext}
                 aria-label="Sorotan berikutnya"
-                className="w-7 h-7 rounded-full border border-line bg-white hover:border-brand text-brand flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full border border-line bg-canvas hover:border-brand text-brand flex items-center justify-center transition-colors"
               >
-                <ChevronRight className="w-3.5 h-3.5" />
+                <ChevronRight className="w-4 h-4" />
               </button>
-              <span className="text-[11px] uppercase tracking-wider text-ink-subtle ml-1">
-                Sorotan 0{currentSlide + 1}/0{HERO_SLIDES.length}
+              <span className="text-xs font-medium text-ink-muted ml-1">
+                Sorotan 0{currentSlide + 1} / 0{HERO_SLIDES.length}
               </span>
             </div>
 
-            <p className="hidden md:block font-serif italic text-sm text-ink-muted">
-              Kelompok A-1 &amp; A-2 (4–5 Thn) • Kelompok B (5–6 Thn) • Pembelajaran Mendalam
+            <p className="hidden md:block text-sm font-medium text-ink-muted">
+              Kelompok A-1 &amp; A-2 (4–5 Tahun) • Kelompok B (5–6 Tahun) • Pembelajaran Mendalam
             </p>
 
             <a
               href="#profil"
-              className="inline-flex items-center gap-1.5 font-semibold text-brand hover:text-accent-text transition-colors"
+              className="inline-flex items-center gap-1.5 font-semibold text-brand hover:text-brand-dark transition-colors"
             >
               Jelajahi Profil Sekolah
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4" />
             </a>
           </div>
         </div>
 
         {/* Right-Edge Floating Quick-Action Dock */}
-        <div className="hidden xl:flex flex-col fixed right-4 top-1/2 -translate-y-1/2 z-30 rounded-xl bg-white/95 backdrop-blur-md border border-line shadow-md overflow-hidden">
+        <div className="hidden xl:flex flex-col fixed right-4 top-1/2 -translate-y-1/2 z-30 rounded-xl bg-canvas/95 backdrop-blur-md border border-line shadow-md overflow-hidden">
           <a
             href={SCHOOL_INFO.whatsappUrl}
             target="_blank"
@@ -398,8 +391,8 @@ export function HeroCarousel({ portalHref }: HeroCarouselProps) {
           </a>
           <Link
             href="/pmb"
-            title="Pendaftaran Murid Baru (PMB)"
-            className="text-brand hover:bg-accent hover:text-white w-10 h-10 flex items-center justify-center border-b border-line transition-colors"
+            title="Pendaftaran Peserta Didik Baru (PPDB)"
+            className="text-brand hover:bg-accent hover:text-accent-ink w-10 h-10 flex items-center justify-center border-b border-line transition-colors"
           >
             <FileText className="w-4 h-4" />
           </Link>

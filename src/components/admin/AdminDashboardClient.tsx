@@ -514,7 +514,7 @@ export function AdminDashboardClient({
       {/* Summary Stat Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white rounded-2xl border border-line p-5 border-l-4 border-l-brand">
-          <p className="text-xs text-ink-subtle">Total Pendaftar PMB</p>
+          <p className="text-xs text-ink-subtle">Total Pendaftar PPDB</p>
           <p className="font-display text-2xl font-bold text-brand mt-1">{totalPmb}</p>
         </div>
         <div className="bg-white rounded-2xl border border-line p-5 border-l-4 border-l-accent">
@@ -545,7 +545,7 @@ export function AdminDashboardClient({
           }`}
         >
           <ClipboardCheck className="w-4 h-4" />
-          Pendaftar PMB ({totalPmb})
+          Pendaftar PPDB ({totalPmb})
         </button>
         <button
           type="button"
@@ -579,7 +579,7 @@ export function AdminDashboardClient({
           <div className="p-5 sm:p-6 border-b border-line flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <h2 className="font-display text-base font-bold text-ink">
-                Daftar Pendaftar PMB Online
+                Daftar Pendaftar PPDB Online
               </h2>
               <p className="text-xs text-ink-muted">
                 Periksa kelengkapan berkas, ubah status verifikasi, dan daftarkan calon murid
@@ -745,7 +745,7 @@ export function AdminDashboardClient({
               <button
                 type="button"
                 onClick={openCreateStudentModal}
-                className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-bold px-4 py-1.5 rounded-full transition-colors"
+                className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-accent-ink text-xs font-bold px-4 py-1.5 rounded-full transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Tambah Murid
@@ -852,7 +852,7 @@ export function AdminDashboardClient({
             <button
               type="button"
               onClick={openCreateTeacherModal}
-              className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-bold px-4 py-2 rounded-full self-start transition-colors"
+              className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-accent-ink text-xs font-bold px-4 py-2 rounded-full self-start transition-colors"
             >
               <UserPlus className="w-3.5 h-3.5" />
               Tambah Akun Guru
@@ -946,10 +946,10 @@ export function AdminDashboardClient({
           >
             <div className="bg-brand text-white px-6 py-4 rounded-t-3xl flex items-center justify-between">
               <div>
-                <p className="text-xs text-accent-light font-semibold uppercase tracking-wider">
-                  Verifikasi Berkas PMB
+                <p className="text-xs text-accent font-semibold uppercase tracking-wider">
+                  Verifikasi Berkas PPDB
                 </p>
-                <h3 className="font-serif text-lg font-semibold">
+                <h3 className="text-lg font-bold">
                   {selectedPmb.registrationNo} — {selectedPmb.childFullName}
                 </h3>
               </div>

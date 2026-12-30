@@ -26,21 +26,21 @@ export const HERO_SLIDES = [
   {
     image: "/images/hero-slide-1.jpg",
     kicker: "Nilai Kami",
-    title: "BERAKHLAK & MANDIRI",
+    title: "Berakhlak & Mandiri",
     subtitle:
       "Menumbuhkan karakter mulia melalui pembiasaan baik dan kasih sayang sejak usia dini.",
   },
   {
     image: "/images/hero-slide-2.jpg",
     kicker: "Pembelajaran Mendalam",
-    title: "CERDAS & BERPRESTASI",
+    title: "Cerdas & Berprestasi",
     subtitle:
       "Membangun fondasi iman, literasi, dan kreativitas melalui Kurikulum Merdeka.",
   },
   {
     image: "/images/hero-slide-3.jpg",
     kicker: "Mengabdi Sejak 1978",
-    title: "RAMAH & INKLUSIF",
+    title: "Ramah & Inklusif",
     subtitle:
       "Lingkungan belajar aman bersama 100% pendidik tersertifikasi di Buduran, Sidoarjo.",
   },

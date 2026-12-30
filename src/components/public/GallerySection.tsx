@@ -18,21 +18,19 @@ export function GallerySection() {
 
   const visibleItems =
     category === "all"
-      ? GALLERY_ITEMS
+      ? GALLERY_ITEMS.slice(0, 12)
       : GALLERY_ITEMS.filter((item) => item.category === category);
 
   return (
-    <section id="galeri" className="scroll-mt-20 py-16 lg:py-20 bg-white border-b border-line">
+    <section id="galeri" className="scroll-mt-20 py-16 lg:py-20 bg-canvas border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-text mb-1.5">
-              Dokumentasi
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-brand">
+            <p className="text-sm font-semibold text-accent-text mb-1.5">Dokumentasi</p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-brand">
               Galeri Kegiatan Sekolah
             </h2>
-            <div className="w-12 h-[2px] bg-accent mt-3" />
+            <div className="w-14 h-1 rounded-full bg-accent mt-3" />
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -43,10 +41,10 @@ export function GallerySection() {
                   key={filter.id}
                   type="button"
                   onClick={() => setCategory(filter.id)}
-                  className={`text-xs font-semibold px-4 py-2 rounded-full border transition-colors ${
+                  className={`text-sm font-semibold px-4 py-2 min-h-[40px] rounded-full border transition-colors ${
                     isActive
                       ? "bg-brand text-white border-brand shadow-sm"
-                      : "bg-canvas text-ink-muted border-line hover:border-brand hover:text-brand"
+                      : "bg-surface text-ink-muted border-line hover:border-brand hover:text-brand"
                   }`}
                 >
                   {filter.label}
@@ -81,10 +79,8 @@ export function GallerySection() {
                 </span>
               </div>
               <div className="pt-2.5 px-0.5">
-                <h3 className="font-serif text-base font-semibold text-brand line-clamp-1">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-ink-muted mt-0.5 line-clamp-2 leading-relaxed">
+                <h3 className="text-base font-bold text-brand line-clamp-1">{item.title}</h3>
+                <p className="text-sm text-ink-muted mt-0.5 line-clamp-2 leading-relaxed">
                   {item.description}
                 </p>
               </div>
