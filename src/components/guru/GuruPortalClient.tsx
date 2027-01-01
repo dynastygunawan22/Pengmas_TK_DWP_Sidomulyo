@@ -252,16 +252,16 @@ export function GuruPortalClient({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 space-y-6">
       {/* Top Filter & Selection Strip */}
-      <div className="no-print bg-white rounded-xl border border-slate-200 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="no-print bg-white rounded-2xl border border-line shadow-card p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
           <div>
-            <label className="block text-[11px] font-semibold uppercase text-slate-500 mb-1">
+            <label className="block text-[11px] font-semibold uppercase text-ink-subtle mb-1">
               Rombongan Belajar
             </label>
             <select
               value={rombelFilter}
               onChange={(e) => setRombelFilter(e.target.value)}
-              className="rounded border border-slate-300 px-3 py-1.5 text-xs sm:text-sm bg-white focus:outline-none focus:border-navy"
+              className="rounded-xl border border-line bg-cream/60 px-3 py-2 text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-leaf"
             >
               <option value="ALL">Semua Rombel</option>
               {ROMBEL_OPTIONS.map((r) => (
@@ -273,7 +273,7 @@ export function GuruPortalClient({
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold uppercase text-slate-500 mb-1">
+            <label className="block text-[11px] font-semibold uppercase text-ink-subtle mb-1">
               Periode Semester
             </label>
             <select
@@ -283,7 +283,7 @@ export function GuruPortalClient({
                 setSemester(next);
                 void reloadForSemester(next);
               }}
-              className="rounded border border-slate-300 px-3 py-1.5 text-xs sm:text-sm bg-white focus:outline-none focus:border-navy"
+              className="rounded-xl border border-line bg-cream/60 px-3 py-2 text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-leaf"
             >
               {SEMESTER_OPTIONS.map((s) => (
                 <option key={s} value={s}>
@@ -294,20 +294,21 @@ export function GuruPortalClient({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-slate-600">
-          <FileText className="w-4 h-4 text-gold-text shrink-0" />
+        <div className="flex items-center gap-2 text-xs text-ink-muted">
+          <FileText className="w-4 h-4 text-leaf shrink-0" />
           <span>
-            Format <strong>Penilaian Naratif PAUD</strong> (tanpa konversi otomatis nilai angka)
+            Format <strong className="text-ink">Penilaian Naratif PAUD</strong> (tanpa konversi
+            otomatis nilai angka)
           </span>
         </div>
       </div>
 
       {loadingList ? (
-        <div className="no-print bg-white rounded-xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+        <div className="no-print bg-white rounded-3xl border border-line shadow-card p-10 text-center text-sm text-ink-muted">
           Memuat daftar murid dan penilaian...
         </div>
       ) : !selectedStudent ? (
-        <div className="no-print bg-white rounded-xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+        <div className="no-print bg-white rounded-3xl border border-line shadow-card p-10 text-center text-sm text-ink-muted">
           Belum ada murid aktif pada rombongan belajar ini. Admin sekolah dapat menambahkan data
           murid melalui Dashboard Admin.
         </div>
@@ -316,12 +317,12 @@ export function GuruPortalClient({
           {/* LEFT COLUMN: NARRATIVE INPUT FORM (Hidden on Print) */}
           <div className="no-print lg:col-span-6 space-y-5">
             {/* Student Picker List */}
-            <div className="bg-white rounded-xl border border-slate-200 p-5">
+            <div className="bg-white rounded-3xl border border-line shadow-card p-5">
               <div className="flex items-center justify-between mb-3">
-                <h2 className="text-sm font-bold text-navy">
+                <h2 className="font-display text-sm font-bold text-ink">
                   Pilih Peserta Didik ({visibleStudents.length})
                 </h2>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-[11px] text-ink-subtle">
                   {semester} • {CURRENT_ACADEMIC_YEAR}
                 </span>
               </div>
@@ -334,10 +335,10 @@ export function GuruPortalClient({
                       key={student.id}
                       type="button"
                       onClick={() => setSelectedStudentId(student.id)}
-                      className={`text-left rounded-lg border px-3 py-2.5 transition-colors ${
+                      className={`text-left rounded-xl border px-3.5 py-2.5 transition-colors ${
                         isSelected
-                          ? "bg-navy text-white border-navy"
-                          : "bg-surface hover:border-navy text-slate-800 border-slate-200"
+                          ? "bg-leaf text-white border-leaf"
+                          : "bg-cream hover:border-leaf text-ink border-line"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -583,7 +584,7 @@ export function GuruPortalClient({
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 bg-gold hover:bg-gold-hover text-white text-xs font-bold px-4 py-2.5 rounded transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 bg-sun hover:bg-sun-hover text-ink text-xs font-bold px-4 py-2.5 rounded-full transition-colors"
                 >
                   <Printer className="w-4 h-4" />
                   Cetak / Simpan PDF
@@ -594,9 +595,9 @@ export function GuruPortalClient({
 
           {/* RIGHT COLUMN: LIVE OFFICIAL PAUD REPORT CARD PREVIEW (Printed cleanly to A4 PDF) */}
           <div className="lg:col-span-6">
-            <div className="print-clean-card bg-white rounded-xl border border-slate-300 p-6 sm:p-8 shadow-sm space-y-5">
+            <div className="print-clean-card bg-white rounded-3xl border border-line p-6 sm:p-8 shadow-card space-y-5">
               {/* Kop Surat Resmi */}
-              <div className="border-b-2 border-navy pb-4 flex items-center gap-4">
+              <div className="border-b-2 border-leaf pb-4 flex items-center gap-4">
                 <div className="w-12 h-12 shrink-0 flex items-center justify-center">
                   <SchoolEmblem className="w-11 h-11" />
                 </div>

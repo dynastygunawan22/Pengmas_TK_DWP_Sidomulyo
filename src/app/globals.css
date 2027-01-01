@@ -8,8 +8,8 @@
   }
 
   body {
-    background-color: #ffffff;
-    color: #1e293b;
+    background-color: #fafbf8;
+    color: #1f302b;
   }
 }
 
@@ -37,6 +37,7 @@
   .print-clean-card {
     border: none !important;
     box-shadow: none !important;
+    border-radius: 0 !important;
     padding: 0 !important;
     margin: 0 !important;
     max-width: 100% !important;

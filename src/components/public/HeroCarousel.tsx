@@ -2,260 +2,177 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, Mail, FileText, UserCheck } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { HERO_SLIDES, SCHOOL_INFO } from "@/data/schoolData";
-import { SchoolEmblem } from "@/components/SchoolEmblem";
 
-interface HeroCarouselProps {
-  portalHref: string;
-}
-
-export function HeroCarousel({ portalHref }: HeroCarouselProps) {
+export function HeroCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 6000);
+    }, 6500);
     return () => clearInterval(timer);
   }, []);
 
+  function prevSlide() {
+    setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  }
+
+  function nextSlide() {
+    setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+  }
+
   return (
-    <section
-      id="beranda"
-      className="relative w-full h-[560px] sm:h-[620px] lg:h-[680px] overflow-hidden bg-navy-dark"
-    >
-      {/* Transparent Overlay Navigation Bar */}
-      <header
-        className={`absolute top-0 left-0 right-0 z-30 transition-colors duration-200 ${
-          mobileMenuOpen ? "bg-navy shadow-lg" : ""
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-0 sm:min-h-[80px] flex items-center justify-between gap-3">
-          <Link
-            href="#beranda"
-            className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 lg:flex-initial"
-          >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-md bg-white/95 p-1 flex items-center justify-center shadow-sm">
-              <SchoolEmblem className="w-7 h-7 sm:w-8 sm:h-8" />
+    <section id="beranda" className="relative overflow-hidden bg-leaf-mist border-b border-line">
+      {/* Subtle Organic Background Accents (Friendly Semi-Formal Touch) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-16 -left-16 w-64 h-64 rounded-full bg-leaf-blob/60"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-1/3 w-80 h-56 rounded-[100%] bg-leaf-blob/55"
+      />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-16">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Content Column */}
+          <div className="lg:col-span-6 space-y-5">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white border border-line px-3.5 py-1.5 text-xs font-semibold text-leaf-dark shadow-card">
+              <span className="w-2 h-2 rounded-full bg-leaf" />
+              Tahun Ajaran {SCHOOL_INFO.academicYear} • Kurikulum Merdeka
             </div>
-            <div className="min-w-0 leading-tight text-white">
-              <p className="font-serif text-[13px] sm:text-sm xl:text-base font-semibold leading-snug">
-                {SCHOOL_INFO.fullName}
-              </p>
-              <p className="text-[11px] text-white/75 mt-0.5 truncate">
-                Buduran, Sidoarjo • Est. {SCHOOL_INFO.foundedYear}
-              </p>
+
+            <div className="relative">
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-ink leading-[1.18] tracking-tight">
+                Selamat Datang di{" "}
+                <span className="text-leaf-dark">{SCHOOL_INFO.fullName}</span>
+                {/* Subtle Warm Sun Rays Accent */}
+                <svg
+                  viewBox="0 0 28 28"
+                  className="inline-block w-6 h-6 sm:w-7 sm:h-7 ml-1.5 -mt-4 text-sun"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M6 12L10 4M13 15L22 10M15 21L23 20"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </h1>
             </div>
-          </Link>
 
-          <nav
-            aria-label="Navigasi Utama"
-            className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs font-semibold uppercase tracking-wider text-white/90 shrink-0"
-          >
-            <a href="#profil" className="hover:text-gold transition-colors whitespace-nowrap">
-              Profil
-            </a>
-            <a href="#prestasi" className="hover:text-gold transition-colors whitespace-nowrap">
-              Prestasi
-            </a>
-            <a href="#program" className="hover:text-gold transition-colors whitespace-nowrap">
-              Program
-            </a>
-            <a href="#fasilitas" className="hover:text-gold transition-colors whitespace-nowrap">
-              Fasilitas
-            </a>
-            <a href="#galeri" className="hover:text-gold transition-colors whitespace-nowrap">
-              Galeri
-            </a>
-            <a href="#kontak" className="hover:text-gold transition-colors whitespace-nowrap">
-              Kontak
-            </a>
-          </nav>
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed max-w-xl">
+              Bersama kita tumbuh, belajar dengan gembira, dan membangun fondasi akhlak mulia,
+              kemandirian, serta prestasi anak usia dini sejak {SCHOOL_INFO.foundedYear}.
+            </p>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            <Link
-              href="/pmb"
-              className="hidden sm:inline-flex bg-gold hover:bg-gold-hover text-white text-xs font-bold uppercase tracking-wider px-4 xl:px-5 py-2.5 rounded shadow transition-colors whitespace-nowrap"
-            >
-              Daftar PMB
-            </Link>
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label={mobileMenuOpen ? "Tutup Menu" : "Buka Menu"}
-              aria-expanded={mobileMenuOpen}
-              className="lg:hidden p-2 rounded border border-white/35 bg-navy/40 backdrop-blur-sm text-white shrink-0"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Dropdown */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden bg-navy border-t border-white/10 px-5 py-4 space-y-1.5 text-xs font-semibold uppercase tracking-wider text-white shadow-xl">
-            <a
-              href="#profil"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2.5 border-b border-white/10"
-            >
-              Profil Sekolah
-            </a>
-            <a
-              href="#prestasi"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2.5 border-b border-white/10"
-            >
-              Prestasi
-            </a>
-            <a
-              href="#program"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2.5 border-b border-white/10"
-            >
-              Program
-            </a>
-            <a
-              href="#fasilitas"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2.5 border-b border-white/10"
-            >
-              Fasilitas
-            </a>
-            <a
-              href="#galeri"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2.5 border-b border-white/10"
-            >
-              Galeri
-            </a>
-            <a
-              href="#kontak"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-2.5 border-b border-white/10"
-            >
-              Kontak
-            </a>
-            <div className="pt-3 flex gap-2.5">
+            {/* Primary Friendly Pill Actions */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/pmb"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 text-center bg-gold hover:bg-gold-hover text-white py-2.5 rounded font-bold"
+                className="inline-flex items-center gap-2 bg-leaf hover:bg-leaf-hover text-white text-sm font-bold px-6 py-3.5 rounded-full shadow-soft transition-colors"
               >
-                Daftar PMB
+                Daftar PMB Online
+                <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link
-                href={portalHref}
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 text-center border border-white/30 text-white py-2.5 rounded"
+              <a
+                href="#profil"
+                className="inline-flex items-center gap-2 bg-white hover:bg-leaf-soft text-leaf-dark border border-line text-sm font-semibold px-5 py-3.5 rounded-full shadow-card transition-colors"
               >
-                Portal Internal
+                Kenali Sekolah Kami
+              </a>
+            </div>
+
+            {/* Easy Parent Quick Link */}
+            <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-muted">
+              <span>Sudah mendaftar sebelumnya?</span>
+              <Link
+                href="/pmb/cek-status"
+                className="inline-flex items-center gap-1 font-semibold text-leaf hover:text-leaf-dark underline underline-offset-4"
+              >
+                <Search className="w-3.5 h-3.5" />
+                Cek Status / Lupa Nomor Pendaftaran
               </Link>
             </div>
           </div>
-        )}
-      </header>
 
-      {/* Hero Slides */}
-      {HERO_SLIDES.map((slide, idx) => {
-        const isActive = idx === currentSlide;
-        return (
-          <div
-            key={slide.title}
-            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-              isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
-            }`}
-          >
-            <img
-              src={slide.image}
-              alt={slide.title}
-              className="w-full h-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-navy-deep/80 via-navy-deep/25 to-navy-deep/85" />
-            <div className="absolute bottom-14 sm:bottom-16 left-0 right-0 z-20">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="max-w-xl pl-4 sm:pl-5 border-l-4 border-gold text-white">
-                  <p className="font-serif italic text-sm sm:text-base text-white/90">
-                    {slide.kicker}
-                  </p>
-                  <h1 className="text-2xl sm:text-4xl lg:text-[2.6rem] font-bold uppercase tracking-wide leading-tight mt-1">
-                    {slide.title}
-                  </h1>
-                  <p className="text-xs sm:text-base text-white/85 mt-2 leading-relaxed">
-                    {slide.subtitle}
-                  </p>
-                  <div className="sm:hidden mt-4 flex flex-wrap items-center gap-2.5">
-                    <Link
-                      href="/pmb"
-                      className="inline-flex items-center bg-gold hover:bg-gold-hover text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded shadow transition-colors"
-                    >
-                      Daftar PMB Online
-                    </Link>
-                    <Link
-                      href="/pmb/cek-status"
-                      className="inline-flex items-center border border-white/40 bg-navy/40 text-white text-xs font-semibold px-3.5 py-2.5 rounded"
-                    >
-                      Cek Status
-                    </Link>
+          {/* Right Bright Photo Showcase */}
+          <div className="lg:col-span-6">
+            <div className="relative rounded-3xl overflow-hidden bg-white border-4 border-white shadow-soft aspect-[16/11] sm:aspect-[16/10]">
+              {HERO_SLIDES.map((slide, idx) => {
+                const isActive = idx === currentSlide;
+                return (
+                  <div
+                    key={slide.title}
+                    className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                      isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+                    }`}
+                  >
+                    <img
+                      src={slide.image}
+                      alt={slide.title}
+                      className="w-full h-full object-cover object-center"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/70 via-ink/25 to-transparent" />
+                    <div className="absolute bottom-4 left-4 right-16 z-20 text-white">
+                      <span className="inline-block text-[11px] font-bold uppercase tracking-wider bg-sun text-ink px-2.5 py-0.5 rounded-full mb-1.5">
+                        {slide.kicker}
+                      </span>
+                      <p className="font-display text-sm sm:text-base font-bold leading-snug">
+                        {slide.title}
+                      </p>
+                      <p className="text-xs text-white/90 line-clamp-1 mt-0.5">
+                        {slide.subtitle}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                );
+              })}
+
+              {/* Clean Prev/Next Controls */}
+              <div className="absolute bottom-4 right-4 z-20 flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={prevSlide}
+                  aria-label="Foto sebelumnya"
+                  className="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-ink flex items-center justify-center shadow transition-colors"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={nextSlide}
+                  aria-label="Foto berikutnya"
+                  className="w-8 h-8 rounded-full bg-white/90 hover:bg-white text-ink flex items-center justify-center shadow transition-colors"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
               </div>
             </div>
+
+            {/* Subtle Slide Dots Below Image */}
+            <div className="flex items-center justify-center gap-2 mt-3">
+              {HERO_SLIDES.map((slide, idx) => {
+                const isActive = idx === currentSlide;
+                return (
+                  <button
+                    key={slide.title}
+                    type="button"
+                    onClick={() => setCurrentSlide(idx)}
+                    aria-label={`Slide ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all ${
+                      isActive ? "w-7 bg-leaf" : "w-2 bg-leaf-blob hover:bg-leaf/50"
+                    }`}
+                  />
+                );
+              })}
+            </div>
           </div>
-        );
-      })}
-
-      {/* Bottom-Right Pagination Dots */}
-      <div className="absolute bottom-5 sm:bottom-10 right-5 sm:right-12 z-20 flex items-center gap-3">
-        {HERO_SLIDES.map((slide, idx) => {
-          const isActive = idx === currentSlide;
-          return (
-            <button
-              key={slide.title}
-              type="button"
-              onClick={() => setCurrentSlide(idx)}
-              aria-label={`Slide ${idx + 1}`}
-              className={`w-4 h-4 rounded-full flex items-center justify-center transition-all ${
-                isActive ? "border border-white" : ""
-              }`}
-            >
-              <span
-                className={`w-1.5 h-1.5 rounded-full ${
-                  isActive ? "bg-white" : "bg-white/55"
-                }`}
-              />
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Right-Edge Floating Quick-Action Dock */}
-      <div className="hidden sm:flex flex-col fixed right-0 top-1/2 -translate-y-1/2 z-30 shadow-lg">
-        <a
-          href={SCHOOL_INFO.whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Hubungi WhatsApp Sekolah"
-          className="bg-navy hover:bg-gold text-white w-11 h-11 flex items-center justify-center border-b border-white/15 transition-colors"
-        >
-          <Mail className="w-4 h-4" />
-        </a>
-        <Link
-          href="/pmb"
-          title="Pendaftaran Murid Baru (PMB)"
-          className="bg-navy hover:bg-gold text-white w-11 h-11 flex items-center justify-center border-b border-white/15 transition-colors"
-        >
-          <FileText className="w-4 h-4" />
-        </Link>
-        <Link
-          href={portalHref}
-          title="Portal Internal Admin & Guru"
-          className="bg-navy hover:bg-gold text-white w-11 h-11 flex items-center justify-center transition-colors"
-        >
-          <UserCheck className="w-4 h-4" />
-        </Link>
+        </div>
       </div>
     </section>
   );

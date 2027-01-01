@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { CURRENT_ACADEMIC_YEAR } from "@/lib/constants";
-import { TopUtilityBar } from "@/components/TopUtilityBar";
+import { SiteHeader } from "@/components/SiteHeader";
 import { PortalHeader } from "@/components/PortalHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { GuruPortalClient } from "@/components/guru/GuruPortalClient";
@@ -39,8 +39,8 @@ export default async function GuruPage() {
   }));
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface">
-      <TopUtilityBar
+    <div className="min-h-screen flex flex-col bg-cream">
+      <SiteHeader
         active="portal"
         portalHref={session.role === "ADMIN" ? "/admin" : "/guru"}
         portalLabel={session.role === "ADMIN" ? "Portal Admin" : "Portal Guru"}

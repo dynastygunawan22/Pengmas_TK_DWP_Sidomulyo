@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { TopUtilityBar } from "@/components/TopUtilityBar";
+import { SiteHeader } from "@/components/SiteHeader";
 import { PortalHeader } from "@/components/PortalHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { AdminDashboardClient } from "@/components/admin/AdminDashboardClient";
@@ -60,8 +60,8 @@ export default async function AdminPage() {
   }));
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface">
-      <TopUtilityBar active="portal" portalHref="/admin" portalLabel="Portal Admin" />
+    <div className="min-h-screen flex flex-col bg-cream">
+      <SiteHeader active="portal" portalHref="/admin" portalLabel="Portal Admin" />
       <PortalHeader session={session} activeArea="admin" />
 
       <main className="flex-1 pb-14">

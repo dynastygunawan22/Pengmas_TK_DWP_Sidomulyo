@@ -4,17 +4,18 @@
 
 ---
 
-## Ringkasan Fitur Versi 1 (`v1.0.0`)
+## Ringkasan Fitur
 
-Aplikasi terdiri dari **1 website terpadu dengan 3 modul utama** menggunakan arahan desain institusional Deep Navy (`#1B2559`) & Warm Gold (`#F2A900`) yang responsif di desktop maupun ponsel:
+Aplikasi terdiri dari **1 website terpadu dengan 3 modul utama** menggunakan arahan desain **semi-formal, hangat, ramah anak, dan mudah digunakan orang tua** dengan palet **Hijau Daun Sage (`#4B7F52`)**, latar **Krem Lembut (`#FAFBF8`)**, aksen **Kuning Hangat (`#F4B942`)**, serta tipografi **`Plus Jakarta Sans`** & **`Inter`** yang responsif di desktop maupun ponsel:
 
 ### 1. Modul 1 — Company Profile Publik (`/`)
-- **Hero Carousel (3 Slide):** Menampilkan kegiatan sekolah dengan navigasi responsif (desktop & mobile) serta nama lengkap **TK Dharma Wanita Persatuan Sidomulyo**.
+- **Navigasi 1 Baris (*Sticky Header*):** Header putih bersih dengan emblem sekolah, nama lengkap **TK Dharma Wanita Persatuan Sidomulyo**, tombol **PMB Online**, **Cek Status**, dan **Portal Guru & Admin** tanpa bertabrakan di layar HP.
+- **Hero Split Hangat & 3 Kartu Sorotan:** Sambutan ramah berdampingan dengan carousel 3 foto kegiatan anak yang cerah, 3 kartu ringkasan sekolah, serta baris **Informasi Terbaru (PMB)** & **3 Kartu Program Unggulan**.
 - **Prestasi Sekolah:** Sorotan capaian peserta didik tingkat kecamatan hingga kabupaten dengan pratinjau foto (lightbox).
-- **Profil Lembaga (4 Tab):**
+- **Profil Lembaga (4 Tab Pill):**
   - *Identitas & Sejarah* (berdiri sejak 1978, NPSN/NSS, Rapor Pendidikan predikat Baik).
-  - *Visi, Misi & Tujuan* beserta 8 Dimensi Profil Lulusan PAUD (Kurikulum Merdeka — Pembelajaran Mendalam).
-  - *Pendidik, Rombel & Komite TA 2026/2027* (4 pendidik 100% tersertifikasi, pembagian Kelompok A-1, A-2, B, Pembina, Pengelola Yayasan, Petugas Kebersihan, serta Struktur Komite Sekolah).
+  - *Visi & Misi* beserta 8 Dimensi Profil Lulusan PAUD (Kurikulum Merdeka — Pembelajaran Mendalam).
+  - *Pendidik & Komite TA 2026/2027* (4 pendidik 100% tersertifikasi, pembagian Kelompok A-1, A-2, B, Pembina, Pengelola Yayasan, Petugas Kebersihan, serta Struktur Komite Sekolah).
   - *Kemitraan* (Puskesmas Buduran, Polres Buduran, Program BGN, Tes Analisa Sidik Jari).
 - **Program Pembelajaran, Fasilitas, Galeri Terkategori & Kontak/Lokasi.**
 - **Kepatuhan Privasi (UU PDP):** Tidak menampilkan tempat/tanggal lahir maupun alamat rumah pribadi pendidik/pegawai pada halaman publik.

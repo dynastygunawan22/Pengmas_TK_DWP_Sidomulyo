@@ -512,33 +512,33 @@ export function AdminDashboardClient({
 
       {/* Summary Stat Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-xl border border-slate-200 p-5 border-l-4 border-l-navy">
-          <p className="text-xs text-slate-500">Total Pendaftar PMB</p>
-          <p className="text-2xl font-bold text-navy mt-1">{totalPmb}</p>
+        <div className="bg-white rounded-2xl border border-line p-5 shadow-card">
+          <p className="text-xs text-ink-subtle">Total Pendaftar PMB</p>
+          <p className="font-display text-2xl font-extrabold text-leaf-dark mt-1">{totalPmb}</p>
         </div>
-        <div className="bg-white rounded-xl border border-slate-200 p-5 border-l-4 border-l-gold">
-          <p className="text-xs text-slate-500">Menunggu Verifikasi</p>
-          <p className="text-2xl font-bold text-gold-text mt-1">{pendingPmb}</p>
+        <div className="bg-white rounded-2xl border border-line p-5 shadow-card">
+          <p className="text-xs text-ink-subtle">Menunggu Verifikasi</p>
+          <p className="font-display text-2xl font-extrabold text-sun-text mt-1">{pendingPmb}</p>
         </div>
-        <div className="bg-white rounded-xl border border-slate-200 p-5 border-l-4 border-l-emerald-700">
-          <p className="text-xs text-slate-500">Murid Aktif (2026/2027)</p>
-          <p className="text-2xl font-bold text-emerald-800 mt-1">{activeStudentsCount}</p>
+        <div className="bg-white rounded-2xl border border-line p-5 shadow-card">
+          <p className="text-xs text-ink-subtle">Murid Aktif (2026/2027)</p>
+          <p className="font-display text-2xl font-extrabold text-leaf mt-1">{activeStudentsCount}</p>
         </div>
-        <div className="bg-white rounded-xl border border-slate-200 p-5 border-l-4 border-l-slate-500">
-          <p className="text-xs text-slate-500">Akun Guru Aktif</p>
-          <p className="text-2xl font-bold text-slate-800 mt-1">{activeTeachersCount}</p>
+        <div className="bg-white rounded-2xl border border-line p-5 shadow-card">
+          <p className="text-xs text-ink-subtle">Akun Guru Aktif</p>
+          <p className="font-display text-2xl font-extrabold text-ink mt-1">{activeTeachersCount}</p>
         </div>
       </div>
 
-      {/* Navigation Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-slate-300">
+      {/* Navigation Pill Tabs */}
+      <div className="flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => setActiveTab("pmb")}
-          className={`inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm transition-colors ${
+          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
             activeTab === "pmb"
-              ? "text-navy border-b-2 border-gold font-semibold"
-              : "text-slate-600 hover:text-navy"
+              ? "bg-leaf text-white border-leaf shadow-card"
+              : "bg-white text-ink-muted border-line hover:border-leaf hover:text-leaf"
           }`}
         >
           <ClipboardCheck className="w-4 h-4" />
@@ -547,10 +547,10 @@ export function AdminDashboardClient({
         <button
           type="button"
           onClick={() => setActiveTab("students")}
-          className={`inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm transition-colors ${
+          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
             activeTab === "students"
-              ? "text-navy border-b-2 border-gold font-semibold"
-              : "text-slate-600 hover:text-navy"
+              ? "bg-leaf text-white border-leaf shadow-card"
+              : "bg-white text-ink-muted border-line hover:border-leaf hover:text-leaf"
           }`}
         >
           <Users className="w-4 h-4" />
@@ -559,10 +559,10 @@ export function AdminDashboardClient({
         <button
           type="button"
           onClick={() => setActiveTab("teachers")}
-          className={`inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm transition-colors ${
+          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
             activeTab === "teachers"
-              ? "text-navy border-b-2 border-gold font-semibold"
-              : "text-slate-600 hover:text-navy"
+              ? "bg-leaf text-white border-leaf shadow-card"
+              : "bg-white text-ink-muted border-line hover:border-leaf hover:text-leaf"
           }`}
         >
           <UserCog className="w-4 h-4" />
@@ -572,7 +572,7 @@ export function AdminDashboardClient({
 
       {/* ================= TAB 1: PENDAFTAR PMB ================= */}
       {activeTab === "pmb" && (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <div className="bg-white rounded-3xl border border-line shadow-card overflow-hidden">
           <div className="p-5 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-bold text-navy">Daftar Pendaftar PMB Online</h2>
@@ -705,7 +705,7 @@ export function AdminDashboardClient({
 
       {/* ================= TAB 2: DATA MURID ================= */}
       {activeTab === "students" && (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <div className="bg-white rounded-3xl border border-line shadow-card overflow-hidden">
           <div className="p-5 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-bold text-navy">Pengelolaan Data Murid</h2>
@@ -832,7 +832,7 @@ export function AdminDashboardClient({
 
       {/* ================= TAB 3: MANAJEMEN AKUN GURU ================= */}
       {activeTab === "teachers" && (
-        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+        <div className="bg-white rounded-3xl border border-line shadow-card overflow-hidden">
           <div className="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-bold text-navy">Manajemen Akun Guru &amp; Admin</h2>

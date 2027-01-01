@@ -21,15 +21,16 @@ export function GallerySection() {
       : GALLERY_ITEMS.filter((item) => item.category === category);
 
   return (
-    <section id="galeri" className="py-16 lg:py-20 bg-white border-b border-slate-200">
+    <section id="galeri" className="scroll-mt-20 py-14 lg:py-16 bg-white border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-gold-text mb-1.5">
-              Dokumentasi
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-navy">Galeri Kegiatan Sekolah</h2>
-            <div className="w-14 h-0.5 bg-gold mt-3" />
+            <span className="inline-block text-xs font-bold uppercase tracking-wider text-leaf bg-leaf-soft px-3 py-1 rounded-full mb-2.5">
+              Dokumentasi Kegiatan
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink">
+              Galeri Sekolah
+            </h2>
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -40,10 +41,10 @@ export function GallerySection() {
                   key={filter.id}
                   type="button"
                   onClick={() => setCategory(filter.id)}
-                  className={`text-xs font-semibold px-3.5 py-1.5 rounded border transition-colors ${
+                  className={`text-xs font-semibold px-4 py-2 rounded-full border transition-colors ${
                     isActive
-                      ? "bg-navy text-white border-navy"
-                      : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                      ? "bg-leaf text-white border-leaf shadow-card"
+                      : "bg-cream text-ink-muted border-line hover:border-leaf hover:text-leaf"
                   }`}
                 >
                   {filter.label}
@@ -65,18 +66,22 @@ export function GallerySection() {
                   description: item.description,
                 })
               }
-              className="text-left rounded-xl border border-slate-200 bg-white overflow-hidden hover:border-navy transition-colors group"
+              className="text-left rounded-2xl border border-line bg-cream overflow-hidden hover:border-leaf hover:bg-white transition-all shadow-card group"
             >
-              <div className="h-44 bg-slate-100 overflow-hidden">
+              <div className="h-44 bg-leaf-mist overflow-hidden">
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                 />
               </div>
-              <div className="p-3.5">
-                <h3 className="text-sm font-semibold text-navy line-clamp-1">{item.title}</h3>
-                <p className="text-xs text-slate-500 mt-1 line-clamp-2">{item.description}</p>
+              <div className="p-4">
+                <h3 className="font-display text-sm font-bold text-ink line-clamp-1">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-ink-muted mt-1 line-clamp-2 leading-relaxed">
+                  {item.description}
+                </p>
               </div>
             </button>
           ))}

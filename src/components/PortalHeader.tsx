@@ -27,19 +27,19 @@ export function PortalHeader({ session, activeArea }: PortalHeaderProps) {
   }
 
   return (
-    <header className="no-print bg-navy text-white py-7 border-b-4 border-gold">
+    <header className="no-print bg-leaf-mist border-b border-line py-7 sm:py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-gold">
-            Area Internal Terbatas • {session.role === "ADMIN" ? "Admin Sekolah" : "Portal Pendidik"}
-          </p>
-          <h1 className="text-xl sm:text-2xl font-bold mt-1">
+          <span className="inline-block text-xs font-bold uppercase tracking-wider text-leaf bg-white border border-line px-3 py-1 rounded-full mb-2">
+            Area Internal • {session.role === "ADMIN" ? "Admin Sekolah" : "Portal Pendidik"}
+          </span>
+          <h1 className="font-display text-xl sm:text-2xl font-extrabold text-ink">
             {activeArea === "admin"
               ? "Dashboard Administrasi PMB, Data Murid & Akun Guru"
               : "Penilaian Perkembangan Anak & Cetak Rapor PAUD"}
           </h1>
-          <p className="text-xs text-slate-300 mt-1">
-            Masuk sebagai <strong className="text-white">{session.name}</strong>
+          <p className="text-xs text-ink-muted mt-1">
+            Masuk sebagai <strong className="text-ink">{session.name}</strong>
             {session.jabatan ? ` — ${session.jabatan}` : ""}
             {session.rombel ? ` (${session.rombel})` : ""}
           </p>
@@ -52,8 +52,8 @@ export function PortalHeader({ session, activeArea }: PortalHeaderProps) {
                 href="/admin"
                 className={
                   activeArea === "admin"
-                    ? "inline-flex items-center gap-1.5 bg-gold hover:bg-gold-hover text-white text-xs font-bold px-4 py-2 rounded transition-colors"
-                    : "inline-flex items-center gap-1.5 border border-white/30 text-white hover:bg-white/10 text-xs font-semibold px-4 py-2 rounded transition-colors"
+                    ? "inline-flex items-center gap-1.5 bg-leaf hover:bg-leaf-hover text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-card transition-colors"
+                    : "inline-flex items-center gap-1.5 bg-white border border-line text-ink hover:border-leaf hover:text-leaf text-xs font-semibold px-4 py-2.5 rounded-full transition-colors"
                 }
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
@@ -63,8 +63,8 @@ export function PortalHeader({ session, activeArea }: PortalHeaderProps) {
                 href="/guru"
                 className={
                   activeArea === "guru"
-                    ? "inline-flex items-center gap-1.5 bg-gold hover:bg-gold-hover text-white text-xs font-bold px-4 py-2 rounded transition-colors"
-                    : "inline-flex items-center gap-1.5 border border-white/30 text-white hover:bg-white/10 text-xs font-semibold px-4 py-2 rounded transition-colors"
+                    ? "inline-flex items-center gap-1.5 bg-leaf hover:bg-leaf-hover text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-card transition-colors"
+                    : "inline-flex items-center gap-1.5 bg-white border border-line text-ink hover:border-leaf hover:text-leaf text-xs font-semibold px-4 py-2.5 rounded-full transition-colors"
                 }
               >
                 <BookOpenCheck className="w-3.5 h-3.5" />
@@ -76,7 +76,7 @@ export function PortalHeader({ session, activeArea }: PortalHeaderProps) {
             type="button"
             onClick={handleLogout}
             disabled={loggingOut}
-            className="inline-flex items-center gap-1.5 border border-white/25 hover:bg-white/10 text-slate-200 hover:text-white text-xs font-medium px-3.5 py-2 rounded transition-colors"
+            className="inline-flex items-center gap-1.5 bg-white border border-line hover:border-coral hover:text-coral text-ink-muted text-xs font-semibold px-4 py-2.5 rounded-full transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" />
             {loggingOut ? "Keluar..." : "Keluar"}
